@@ -3,7 +3,7 @@
 ## Metadata
 
 - **ID:** `TASK-003`
-- **Status:** Ready
+- **Status:** Done
 - **Area:** Database
 - **Related PRDs:** P001, P002, P003, P004, P005
 - **Related TDRs:** T001, T003, T004
@@ -27,11 +27,11 @@
   - NestJS application bootstrap, HTTP controllers, or use-case slices (covered in `TASK-004` and `TASK-005`).
   - Categories lookup table (explicitly kept as indexed `String` column per `Engineering/database.md` DQ2).
 - **Acceptance Criteria:**
-  - [ ] `apps/api/prisma/schema.prisma` matches every table, column, enum, UUIDv7 key, UTC `timestamptz` type, relation, and index in `Engineering/database.md`.
-  - [ ] Initial Prisma migration applies cleanly against PostgreSQL 17 and enforces all `CHECK` constraints and the active-loan partial unique index at the database level.
-  - [ ] `prisma generate` produces a working native-ESM Prisma Client inside `apps/api`.
-  - [ ] `apps/api/prisma/seed.ts` runs idempotently (safe to execute multiple times) and creates the initial `LIBRARIAN` user (hashed with `argon2id`) and sample catalog books.
-  - [ ] Lint, typecheck, and database constraint verification tests pass.
+  - [x] `apps/api/prisma/schema.prisma` matches every table, column, enum, UUIDv7 key, UTC `timestamptz` type, relation, and index in `Engineering/database.md`.
+  - [x] Initial Prisma migration applies cleanly against PostgreSQL 17 and enforces all `CHECK` constraints and the active-loan partial unique index at the database level.
+  - [x] `prisma generate` produces a working native-ESM Prisma Client inside `apps/api`.
+  - [x] `apps/api/prisma/seed.ts` runs idempotently (safe to execute multiple times) and creates the initial `LIBRARIAN` user (hashed with `argon2id`) and sample catalog books.
+  - [x] Lint, typecheck, and database constraint verification tests pass.
 
 ## Why
 

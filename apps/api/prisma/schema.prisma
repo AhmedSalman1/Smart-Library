@@ -1,0 +1,104 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  MEMBER
+  LIBRARIAN
+}
+
+enum LoanStatus {
+  ACTIVE
+  RETURNED
+}
+
+enum FineStatus {
+  UNPAID
+  PAID
+}
+
+model User {
+  id           String   @id @default(uuid(7)) @db.Uuid
+  fullName     String   @map("full_name")
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  role         UserRole @default(MEMBER)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  loans            Loan[] @relation("MemberLoans")
+  confirmedReturns Loan[] @relation("LibrarianReturns")
+  fines            Fine[] @relation("MemberFines")
+  settledFines     Fine[] @relation("LibrarianSettledFines")
+
+  @@map("users")
+}
+
+model Book {
+  id              String   @id @default(uuid(7)) @db.Uuid
+  title           String
+  author          String
+  isbn            String?  @unique
+  category        String
+  totalCopies     Int      @map("total_copies")
+  availableCopies Int      @map("available_copies")
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  loans Loan[]
+
+  @@index([category])
+  @@index([availableCopies])
+  @@index([title])
+  @@index([author])
+  @@map("books")
+}
+
+model Loan {
+  id                    String     @id @default(uuid(7)) @db.Uuid
+  memberId              String     @map("member_id") @db.Uuid
+  bookId                String     @map("book_id") @db.Uuid
+  status                LoanStatus @default(ACTIVE)
+  borrowedAt            DateTime   @default(now()) @map("borrowed_at") @db.Timestamptz
+  dueAt                 DateTime   @map("due_at") @db.Timestamptz
+  returnedAt            DateTime?  @map("returned_at") @db.Timestamptz
+  returnedByLibrarianId String?    @map("returned_by_librarian_id") @db.Uuid
+  createdAt             DateTime   @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt             DateTime   @updatedAt @map("updated_at") @db.Timestamptz
+
+  member              User  @relation("MemberLoans", fields: [memberId], references: [id], onDelete: Restrict)
+  book                Book  @relation(fields: [bookId], references: [id], onDelete: Restrict)
+  returnedByLibrarian User? @relation("LibrarianReturns", fields: [returnedByLibrarianId], references: [id], onDelete: Restrict)
+  fine                Fine?
+
+  @@index([memberId, status])
+  @@index([status, dueAt])
+  @@map("loans")
+}
+
+model Fine {
+  id                String     @id @default(uuid(7)) @db.Uuid
+  loanId            String     @unique @map("loan_id") @db.Uuid
+  memberId          String     @map("member_id") @db.Uuid
+  lateDays          Int        @map("late_days")
+  amountEgp         Int        @map("amount_egp")
+  status            FineStatus @default(UNPAID)
+  paidAt            DateTime?  @map("paid_at") @db.Timestamptz
+  paidByLibrarianId String?    @map("paid_by_librarian_id") @db.Uuid
+  createdAt         DateTime   @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt         DateTime   @updatedAt @map("updated_at") @db.Timestamptz
+
+  loan            Loan  @relation(fields: [loanId], references: [id], onDelete: Restrict)
+  member          User  @relation("MemberFines", fields: [memberId], references: [id], onDelete: Restrict)
+  paidByLibrarian User? @relation("LibrarianSettledFines", fields: [paidByLibrarianId], references: [id], onDelete: Restrict)
+
+  @@index([memberId, status])
+  @@map("fines")
+}
