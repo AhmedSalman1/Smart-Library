@@ -25,10 +25,13 @@ This directory contains planned implementation tasks for the **Mini Library** sy
 | TASK-003 | Define Prisma Schema, SQL Integrity Constraints & Seed Script | Done | Create the PostgreSQL 17 Prisma schema, initial migration with CHECK/partial-unique constraints, and idempotent Librarian/catalog seed script. | [TASK-003-define-prisma-schema-migrations-and-seed.md](./TASK-003-define-prisma-schema-migrations-and-seed.md) |
 | TASK-004 | Bootstrap `apps/api` NestJS 12 Core Infrastructure | Done | Set up NestJS 12 native ESM bootstrap with Zod config, PrismaService, Standard Schema pipe, unified error filter, Cairo time helpers, and JWT/role guards. | [TASK-004-bootstrap-api-core-infrastructure.md](./TASK-004-bootstrap-api-core-infrastructure.md) |
 | TASK-005 | Implement Backend `auth` Module (`register`, `login`, `logout`, `me`) | Done | Implement Member registration, Member/Librarian login, logout, and `/api/auth/me` slices with argon2id and `HttpOnly` JWT cookies. | [TASK-005-implement-backend-auth-module.md](./TASK-005-implement-backend-auth-module.md) |
+| TASK-006 | Implement Backend `catalog` Module (`books`, `categories`, `CatalogFacade`) | Ready | Implement public catalog search/filter, distinct categories, book details slices, and transactional `CatalogFacade` in `apps/api`. | [TASK-006-implement-backend-catalog-module.md](./TASK-006-implement-backend-catalog-module.md) |
+| TASK-007 | Implement Backend `fines` Module (`domain`, `list`, `pay-fine`, `FinesFacade`) | Ready | Implement pure overdue fine calculation, Member/Librarian fine listing, atomic Librarian fine settlement, and `FinesFacade` in `apps/api`. | [TASK-007-implement-backend-fines-module.md](./TASK-007-implement-backend-fines-module.md) |
+| TASK-008 | Implement Backend `loans` Module (`borrow`, `return`, `list-my`, `list-all`) | Ready | Implement atomic Member borrowing, Librarian-only returns with fine finalization, overdue domain rules, and Member/Librarian loan listings in `apps/api`. | [TASK-008-implement-backend-loans-module.md](./TASK-008-implement-backend-loans-module.md) |
 
 ## Adding a New Task
 
 1. Check the **Task Index** above for any similar task that was already planned or solved.
-2. Pick the next available ID (currently `TASK-006`).
+2. Pick the next available ID (currently `TASK-009`).
 3. Copy [`_template.md`](./_template.md) to `TASK-<NNN>-<short-kebab-title>.md` and fill out all sections in order (**Metadata**, **What**, **Why**, **How**, **Impacted Docs/Contracts**, **Open Questions**).
 4. Add a single row with a one-line description to the **Task Index** table above.
