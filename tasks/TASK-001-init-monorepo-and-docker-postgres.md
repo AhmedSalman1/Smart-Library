@@ -3,7 +3,7 @@
 ## Metadata
 
 - **ID:** `TASK-001`
-- **Status:** Ready
+- **Status:** Done
 - **Area:** Infra
 - **Related PRDs:** None
 - **Related TDRs:** T001, T004
@@ -24,11 +24,11 @@
   - Implementing `packages/shared`, `apps/api`, or `apps/web` application code.
   - Prisma schema or migrations (covered in `TASK-003`).
 - **Acceptance Criteria:**
-  - [ ] `.nvmrc` and root `package.json` `engines` pin Node.js 24 LTS.
-  - [ ] `pnpm-workspace.yaml` includes `apps/*` and `packages/*`, and root `package.json` uses `"type": "module"` with `pnpm -r` scripts for `lint`, `typecheck`, `test`, and `build`.
-  - [ ] `tsconfig.base.json`, ESLint, and Prettier root configs are in place and run cleanly with zero errors.
-  - [ ] `docker-compose.yml` starts a pinned PostgreSQL 17 container (including a dedicated test database or clear local DB configuration) and passes health checks.
-  - [ ] `.gitignore` excludes `node_modules`, `dist`, `.next`, `.env`, and generated artifacts.
+  - [x] `.nvmrc` and root `package.json` `engines` pin Node.js 24 LTS.
+  - [x] `pnpm-workspace.yaml` includes `apps/*` and `packages/*`, and root `package.json` uses `"type": "module"` with `pnpm -r` scripts for `lint`, `typecheck`, `test`, and `build`.
+  - [x] `tsconfig.base.json`, ESLint, and Prettier root configs are in place and run cleanly with zero errors.
+  - [x] `docker-compose.yml` starts a pinned PostgreSQL 17 container (including a dedicated test database or clear local DB configuration) and passes health checks.
+  - [x] `.gitignore` excludes `node_modules`, `dist`, `.next`, `.env`, and generated artifacts.
 
 ## Why
 

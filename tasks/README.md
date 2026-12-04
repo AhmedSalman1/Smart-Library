@@ -20,7 +20,7 @@ This directory contains planned implementation tasks for the **Mini Library** sy
 
 | ID | Title | Status | One-Line Description | File |
 | :--- | :--- | :--- | :--- | :--- |
-| TASK-001 | Initialize pnpm Monorepo, ESM Tooling & Docker PostgreSQL | Ready | Scaffold root pnpm workspace, Node 24 LTS native ESM/lint/format configs, and local PostgreSQL 17 Docker Compose. | [TASK-001-init-monorepo-and-docker-postgres.md](./TASK-001-init-monorepo-and-docker-postgres.md) |
+| TASK-001 | Initialize pnpm Monorepo, ESM Tooling & Docker PostgreSQL | Done | Scaffold root pnpm workspace, Node 24 LTS native ESM/lint/format configs, and local PostgreSQL 17 Docker Compose. | [TASK-001-init-monorepo-and-docker-postgres.md](./TASK-001-init-monorepo-and-docker-postgres.md) |
 | TASK-002 | Create `packages/shared` Zod v4 Schemas, Types & Error Codes | Ready | Build the runtime-agnostic pre-compiled ESM shared package with Zod v4 schemas, constants, pagination, and machine-readable error codes. | [TASK-002-create-shared-schemas-and-error-codes.md](./TASK-002-create-shared-schemas-and-error-codes.md) |
 | TASK-003 | Define Prisma Schema, SQL Integrity Constraints & Seed Script | Ready | Create the PostgreSQL 17 Prisma schema, initial migration with CHECK/partial-unique constraints, and idempotent Librarian/catalog seed script. | [TASK-003-define-prisma-schema-migrations-and-seed.md](./TASK-003-define-prisma-schema-migrations-and-seed.md) |
 | TASK-004 | Bootstrap `apps/api` NestJS 12 Core Infrastructure | Ready | Set up NestJS 12 native ESM bootstrap with Zod config, PrismaService, Standard Schema pipe, unified error filter, Cairo time helpers, and JWT/role guards. | [TASK-004-bootstrap-api-core-infrastructure.md](./TASK-004-bootstrap-api-core-infrastructure.md) |
