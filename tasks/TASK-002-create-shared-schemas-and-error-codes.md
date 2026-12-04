@@ -3,7 +3,7 @@
 ## Metadata
 
 - **ID:** `TASK-002`
-- **Status:** Ready
+- **Status:** Done
 - **Area:** Shared
 - **Related PRDs:** P001, P002, P003, P004, P005
 - **Related TDRs:** T001, T005, T007
@@ -28,11 +28,11 @@
   - Any Node-only APIs, Prisma, NestJS, React, or Next.js imports inside `packages/shared`.
   - Backend controllers/pipes or frontend forms (covered in downstream tasks).
 - **Acceptance Criteria:**
-  - [ ] `packages/shared` depends only on `zod` (v4) at runtime and contains zero framework or Node-only imports.
-  - [ ] Every endpoint request/response shape and every error code in `Engineering/api-contracts.md` has a matching Zod v4 schema and `z.infer` exported type.
-  - [ ] All Zod validation failures emit machine-readable `VALIDATION_*` codes from `Engineering/api-contracts.md`.
-  - [ ] `tsc` compiles `packages/shared` to `dist/*.js` + `dist/*.d.ts` with working root (`.`) and domain subpath (`./common`, `./auth`, `./catalog`, `./loans`, `./fines`) ESM exports.
-  - [ ] Lint, typecheck, and Vitest unit tests for `packages/shared` all pass.
+  - [x] `packages/shared` depends only on `zod` (v4) at runtime and contains zero framework or Node-only imports.
+  - [x] Every endpoint request/response shape and every error code in `Engineering/api-contracts.md` has a matching Zod v4 schema and `z.infer` exported type.
+  - [x] All Zod validation failures emit machine-readable `VALIDATION_*` codes from `Engineering/api-contracts.md`.
+  - [x] `tsc` compiles `packages/shared` to `dist/*.js` + `dist/*.d.ts` with working root (`.`) and domain subpath (`./common`, `./auth`, `./catalog`, `./loans`, `./fines`) ESM exports.
+  - [x] Lint, typecheck, and Vitest unit tests for `packages/shared` all pass.
 
 ## Why
 
