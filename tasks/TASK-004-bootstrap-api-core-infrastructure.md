@@ -3,7 +3,7 @@
 ## Metadata
 
 - **ID:** `TASK-004`
-- **Status:** Ready
+- **Status:** Done
 - **Area:** Backend
 - **Related PRDs:** P001, P003, P004, P005
 - **Related TDRs:** T001, T003, T004, T005, T007
@@ -25,13 +25,13 @@
 - **Out of Scope:**
   - Domain modules (`auth`, `catalog`, `loans`, `fines`) and their endpoints (starting in `TASK-005`).
 - **Acceptance Criteria:**
-  - [ ] `apps/api` boots cleanly as a native ESM NestJS 12 app with global `/api` prefix and cookie parser enabled.
-  - [ ] Invalid environment variables fail fast on boot via Zod v4 config validation.
-  - [ ] `PrismaService` connects to PostgreSQL 17 and disconnects cleanly on shutdown.
-  - [ ] Standard Schema validation pipe rejects invalid payloads with HTTP `400` and `{ error: { code: "VALIDATION_ERROR", fieldErrors } }` using machine-readable `VALIDATION_*` codes.
-  - [ ] Global exception filter formats `DomainException`, auth/role guard errors (`UNAUTHENTICATED`, `TOKEN_EXPIRED`, `FORBIDDEN_ROLE`), and unexpected errors (`INTERNAL_SERVER_ERROR`) into the exact `Engineering/api-contracts.md` envelope.
-  - [ ] `common/time/` helpers pass Vitest unit tests for `Africa/Cairo` `23:59` due dates and late-day counts across both standard time and Egypt DST transitions.
-  - [ ] Lint, typecheck, and Vitest unit tests for `apps/api` all pass.
+  - [x] `apps/api` boots cleanly as a native ESM NestJS 12 app with global `/api` prefix and cookie parser enabled.
+  - [x] Invalid environment variables fail fast on boot via Zod v4 config validation.
+  - [x] `PrismaService` connects to PostgreSQL 17 and disconnects cleanly on shutdown.
+  - [x] Standard Schema validation pipe rejects invalid payloads with HTTP `400` and `{ error: { code: "VALIDATION_ERROR", fieldErrors } }` using machine-readable `VALIDATION_*` codes.
+  - [x] Global exception filter formats `DomainException`, auth/role guard errors (`UNAUTHENTICATED`, `TOKEN_EXPIRED`, `FORBIDDEN_ROLE`), and unexpected errors (`INTERNAL_SERVER_ERROR`) into the exact `Engineering/api-contracts.md` envelope.
+  - [x] `common/time/` helpers pass Vitest unit tests for `Africa/Cairo` `23:59` due dates and late-day counts across both standard time and Egypt DST transitions.
+  - [x] Lint, typecheck, and Vitest unit tests for `apps/api` all pass.
 
 ## Why
 
