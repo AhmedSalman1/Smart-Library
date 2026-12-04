@@ -3,7 +3,7 @@
 ## Metadata
 
 - **ID:** `TASK-005`
-- **Status:** Ready
+- **Status:** Done
 - **Area:** Backend
 - **Related PRDs:** P001
 - **Related TDRs:** T003, T004, T005, T007
@@ -27,12 +27,12 @@
   - Email verification, OAuth/social login, password reset, or Librarian self-registration (out of scope per P001).
   - Frontend login/register pages and hooks (separate frontend task).
 - **Acceptance Criteria:**
-  - [ ] `POST /api/auth/register` creates a `MEMBER` user with normalized lowercase email and `argon2id` hash, sets `ml_access_token` cookie, returns `201 { user }` without `passwordHash`, and returns `409 EMAIL_ALREADY_EXISTS` on duplicate email (case-insensitive).
-  - [ ] `POST /api/auth/login` authenticates both `MEMBER` and seeded `LIBRARIAN` accounts, sets `ml_access_token` cookie, returns `200 { user }`, and returns `401 INVALID_CREDENTIALS` on wrong email or password.
-  - [ ] `POST /api/auth/logout` requires authentication, clears `ml_access_token` (`Max-Age=0`), and returns `204 No Content`.
-  - [ ] `GET /api/auth/me` returns `200 { user: { id, fullName, email, role, createdAt } }` for valid sessions and `401 UNAUTHENTICATED` / `TOKEN_EXPIRED` otherwise.
-  - [ ] `ml_access_token` cookie flags strictly match `Engineering/api-contracts.md` Section 2 (`HttpOnly`, `SameSite=Lax`, `Path=/`, `Secure` per env, `7d` max-age).
-  - [ ] Lint, typecheck, and all Vitest unit + integration tests for `apps/api` pass.
+  - [x] `POST /api/auth/register` creates a `MEMBER` user with normalized lowercase email and `argon2id` hash, sets `ml_access_token` cookie, returns `201 { user }` without `passwordHash`, and returns `409 EMAIL_ALREADY_EXISTS` on duplicate email (case-insensitive).
+  - [x] `POST /api/auth/login` authenticates both `MEMBER` and seeded `LIBRARIAN` accounts, sets `ml_access_token` cookie, returns `200 { user }`, and returns `401 INVALID_CREDENTIALS` on wrong email or password.
+  - [x] `POST /api/auth/logout` requires authentication, clears `ml_access_token` (`Max-Age=0`), and returns `204 No Content`.
+  - [x] `GET /api/auth/me` returns `200 { user: { id, fullName, email, role, createdAt } }` for valid sessions and `401 UNAUTHENTICATED` / `TOKEN_EXPIRED` otherwise.
+  - [x] `ml_access_token` cookie flags strictly match `Engineering/api-contracts.md` Section 2 (`HttpOnly`, `SameSite=Lax`, `Path=/`, `Secure` per env, `7d` max-age).
+  - [x] Lint, typecheck, and all Vitest unit + integration tests for `apps/api` pass.
 
 ## Why
 

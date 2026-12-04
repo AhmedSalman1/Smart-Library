@@ -24,7 +24,7 @@ This directory contains planned implementation tasks for the **Mini Library** sy
 | TASK-002 | Create `packages/shared` Zod v4 Schemas, Types & Error Codes | Done | Build the runtime-agnostic pre-compiled ESM shared package with Zod v4 schemas, constants, pagination, and machine-readable error codes. | [TASK-002-create-shared-schemas-and-error-codes.md](./TASK-002-create-shared-schemas-and-error-codes.md) |
 | TASK-003 | Define Prisma Schema, SQL Integrity Constraints & Seed Script | Done | Create the PostgreSQL 17 Prisma schema, initial migration with CHECK/partial-unique constraints, and idempotent Librarian/catalog seed script. | [TASK-003-define-prisma-schema-migrations-and-seed.md](./TASK-003-define-prisma-schema-migrations-and-seed.md) |
 | TASK-004 | Bootstrap `apps/api` NestJS 12 Core Infrastructure | Done | Set up NestJS 12 native ESM bootstrap with Zod config, PrismaService, Standard Schema pipe, unified error filter, Cairo time helpers, and JWT/role guards. | [TASK-004-bootstrap-api-core-infrastructure.md](./TASK-004-bootstrap-api-core-infrastructure.md) |
-| TASK-005 | Implement Backend `auth` Module (`register`, `login`, `logout`, `me`) | Ready | Implement Member registration, Member/Librarian login, logout, and `/api/auth/me` slices with argon2id and `HttpOnly` JWT cookies. | [TASK-005-implement-backend-auth-module.md](./TASK-005-implement-backend-auth-module.md) |
+| TASK-005 | Implement Backend `auth` Module (`register`, `login`, `logout`, `me`) | Done | Implement Member registration, Member/Librarian login, logout, and `/api/auth/me` slices with argon2id and `HttpOnly` JWT cookies. | [TASK-005-implement-backend-auth-module.md](./TASK-005-implement-backend-auth-module.md) |
 
 ## Adding a New Task
 

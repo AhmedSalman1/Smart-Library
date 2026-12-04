@@ -6,6 +6,7 @@ import { AppConfigModule, AppConfigService } from './common/config/index.js';
 import { HttpErrorFilter } from './common/errors/index.js';
 import { PrismaModule } from './common/prisma/index.js';
 import { createStandardSchemaValidationPipe } from './common/validation/index.js';
+import { AuthModule } from './modules/auth/auth.module.js';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { createStandardSchemaValidationPipe } from './common/validation/index.js
       }),
     }),
     PrismaModule,
+    AuthModule,
   ],
   providers: [
     {
