@@ -83,6 +83,7 @@ Only after every check in Step 5 passes:
 - Update `Metadata -> Status` in `tasks/TASK-<NNN>-<short-kebab-title>.md` to `Done`.
 - Update the task's `Status` column in [`tasks/README.md`](../../../tasks/README.md) to `Done`.
 - Summarize what was implemented, the commands run and their results (lint, typecheck, tests, plus build if requested), and confirm doc/contract sync.
+- Suggest a concise **Conventional Commit** message including the task ID (e.g., `feat(auth): implement member registration and login (TASK-005)`). Do **not** run `git commit` automatically.
 
 ## Validation Checklist
 
@@ -96,3 +97,4 @@ Before finishing, verify:
 - [ ] All `Impacted Docs/Contracts` are in sync with the implemented code.
 - [ ] Lint, typecheck, and tests (all passing) succeeded for the affected workspace(s) (and `build` only if explicitly requested).
 - [ ] Task is marked `Done` in both the task file and `tasks/README.md`.
+- [ ] A concise Conventional Commit message including the task ID was suggested without running `git commit` automatically.
