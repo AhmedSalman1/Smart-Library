@@ -3,7 +3,7 @@
 ## Metadata
 
 - **ID:** `TASK-016`
-- **Status:** Ready
+- **Status:** Done
 - **Area:** Full-Stack
 - **Related PRDs:** P001, P002, P003, P004, P005
 - **Related TDRs:** T002, T003, T004, T006, T007
@@ -27,10 +27,10 @@
   - Visual screenshot regression testing / pixel-diff baselines.
   - Load/stress testing or mocking `apps/api` responses (tests must exercise the real API + PostgreSQL stack).
 - **Acceptance Criteria:**
-  - [ ] `playwright.config.ts` targets `e2e/` with Chromium as the default project, and `pnpm test:e2e` starts `apps/api` (ready via `GET /api/health`) and `apps/web` against `TEST_DATABASE_URL`.
-  - [ ] Guest catalog browsing/filtering, Member registration/borrowing/blocking, Librarian return/fine settlement, and role-guard redirects all pass end-to-end.
-  - [ ] EN/AR RTL switching (cookie-based, zero URL prefix) and Dark/Light theme toggling are verified in the browser.
-  - [ ] `pnpm lint`, `pnpm typecheck`, and existing Vitest suites continue to pass.
+  - [x] `playwright.config.ts` targets `e2e/` with Chromium as the default project, and `pnpm test:e2e` starts `apps/api` (ready via `GET /api/health`) and `apps/web` against `TEST_DATABASE_URL`.
+  - [x] Guest catalog browsing/filtering, Member registration/borrowing/blocking, Librarian return/fine settlement, and role-guard redirects all pass end-to-end.
+  - [x] EN/AR RTL switching (cookie-based, zero URL prefix) and Dark/Light theme toggling are verified in the browser.
+  - [x] `pnpm lint`, `pnpm typecheck`, and existing Vitest suites continue to pass.
 
 ## Why
 
