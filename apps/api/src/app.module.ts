@@ -9,6 +9,7 @@ import { createStandardSchemaValidationPipe } from './common/validation/index.js
 import { AuthModule } from './modules/auth/auth.module.js';
 import { CatalogModule } from './modules/catalog/catalog.module.js';
 import { FinesModule } from './modules/fines/fines.module.js';
+import { LoansModule } from './modules/loans/loans.module.js';
 
 @Module({
   imports: [
@@ -31,6 +32,7 @@ import { FinesModule } from './modules/fines/fines.module.js';
     AuthModule,
     CatalogModule,
     FinesModule,
+    LoansModule,
   ],
   providers: [
     {

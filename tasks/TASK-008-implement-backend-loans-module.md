@@ -3,7 +3,7 @@
 ## Metadata
 
 - **ID:** `TASK-008`
-- **Status:** Ready
+- **Status:** Done
 - **Area:** Backend
 - **Related PRDs:** P003, P004, P005
 - **Related TDRs:** T003, T004, T005, T007
@@ -43,13 +43,13 @@
   - Waitlists or pickup reservations (out of scope per P003).
   - Frontend borrow/return UI and TanStack Query hooks (separate frontend task).
 - **Acceptance Criteria:**
-  - [ ] `POST /api/loans` enforces `MEMBER` role (`403 FORBIDDEN_ROLE` for `LIBRARIAN`), runs in a single ACID transaction with Member row lock, enforces all 5 eligibility/inventory rules (`UNPAID_FINES_BLOCKED`, `OVERDUE_LOANS_BLOCKED`, `LOAN_LIMIT_REACHED` with `{ max: 3 }`, `DUPLICATE_ACTIVE_LOAN`, `BOOK_NOT_FOUND` / `BOOK_OUT_OF_STOCK`), decrements `availableCopies`, sets `dueAt` to 14-day `23:59 Africa/Cairo` in UTC, and returns `201 { loan }`.
-  - [ ] Concurrent borrow tests against PostgreSQL verify: (a) two simultaneous requests for the last copy succeed for at most one member (other gets `409 BOOK_OUT_OF_STOCK`), and (b) simultaneous requests from the same member cannot exceed 3 active loans.
-  - [ ] `POST /api/loans/:id/return` enforces `LIBRARIAN` role (`403 FORBIDDEN_ROLE` for `MEMBER`), runs in a single ACID transaction with Loan row lock, restores `availableCopies`, creates an `UNPAID` fine (`lateDays * 5 EGP`) only when returned past `dueAt`, returns `200 { loan, fine }`, and rejects already-returned loans with `409 LOAN_ALREADY_RETURNED` (and missing IDs with `404 LOAN_NOT_FOUND`).
-  - [ ] `GET /api/loans/me` enforces `MEMBER` role and returns paginated `MemberLoanResponse[]` with dynamic `isOverdue`, `liveLateDays`, `liveAccruedFineEgp`, and `summary: { activeCount, maxConcurrentLoans: 3, overdueCount }`.
-  - [ ] `GET /api/loans` enforces `LIBRARIAN` role and returns paginated `LibrarianLoanResponse[]` with `status`, `overdueOnly`, and `q` filtering.
-  - [ ] `loans` imports only `CatalogFacade` and `FinesFacade` (never internal `catalog`/`fines` slices or controllers).
-  - [ ] Lint, typecheck, and all Vitest unit + integration tests for `apps/api` pass.
+  - [x] `POST /api/loans` enforces `MEMBER` role (`403 FORBIDDEN_ROLE` for `LIBRARIAN`), runs in a single ACID transaction with Member row lock, enforces all 5 eligibility/inventory rules (`UNPAID_FINES_BLOCKED`, `OVERDUE_LOANS_BLOCKED`, `LOAN_LIMIT_REACHED` with `{ max: 3 }`, `DUPLICATE_ACTIVE_LOAN`, `BOOK_NOT_FOUND` / `BOOK_OUT_OF_STOCK`), decrements `availableCopies`, sets `dueAt` to 14-day `23:59 Africa/Cairo` in UTC, and returns `201 { loan }`.
+  - [x] Concurrent borrow tests against PostgreSQL verify: (a) two simultaneous requests for the last copy succeed for at most one member (other gets `409 BOOK_OUT_OF_STOCK`), and (b) simultaneous requests from the same member cannot exceed 3 active loans.
+  - [x] `POST /api/loans/:id/return` enforces `LIBRARIAN` role (`403 FORBIDDEN_ROLE` for `MEMBER`), runs in a single ACID transaction with Loan row lock, restores `availableCopies`, creates an `UNPAID` fine (`lateDays * 5 EGP`) only when returned past `dueAt`, returns `200 { loan, fine }`, and rejects already-returned loans with `409 LOAN_ALREADY_RETURNED` (and missing IDs with `404 LOAN_NOT_FOUND`).
+  - [x] `GET /api/loans/me` enforces `MEMBER` role and returns paginated `MemberLoanResponse[]` with dynamic `isOverdue`, `liveLateDays`, `liveAccruedFineEgp`, and `summary: { activeCount, maxConcurrentLoans: 3, overdueCount }`.
+  - [x] `GET /api/loans` enforces `LIBRARIAN` role and returns paginated `LibrarianLoanResponse[]` with `status`, `overdueOnly`, and `q` filtering.
+  - [x] `loans` imports only `CatalogFacade` and `FinesFacade` (never internal `catalog`/`fines` slices or controllers).
+  - [x] Lint, typecheck, and all Vitest unit + integration tests for `apps/api` pass.
 
 ## Why
 
