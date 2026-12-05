@@ -3,7 +3,7 @@
 ## Metadata
 
 - **ID:** `TASK-007`
-- **Status:** Ready
+- **Status:** Done
 - **Area:** Backend
 - **Related PRDs:** P005
 - **Related TDRs:** T003, T004, T005, T007
@@ -30,13 +30,13 @@
   - Loan return flow that triggers fine creation (handled in `TASK-008`).
   - Frontend fines pages and TanStack Query hooks (separate frontend task).
 - **Acceptance Criteria:**
-  - [ ] Pure `domain/` calculation enforces `lateDays * 5 EGP` with no grace period and no cap, tested directly with Vitest.
-  - [ ] `GET /api/fines/me` enforces `MEMBER` role (`403 FORBIDDEN_ROLE` for `LIBRARIAN`, `401 UNAUTHENTICATED` for guests), filters by optional `status`, paginates properly, and returns accurate `summary: { unpaidCount, totalUnpaidEgp }`.
-  - [ ] `GET /api/fines` enforces `LIBRARIAN` role (`403 FORBIDDEN_ROLE` for `MEMBER`), supports `status` and `q` filters, and returns paginated `LibrarianFineResponse[]` with `member`, `loan`, and `book` summaries.
-  - [ ] `POST /api/fines/:id/pay` enforces `LIBRARIAN` role, atomically transitions `UNPAID -> PAID` with `paidAt` and `paidByLibrarianId`, returns `200 { fine }` matching `PayFineResponseSchema`, returns `404 FINE_NOT_FOUND` for unknown IDs, and returns `409 FINE_ALREADY_PAID` on double-settlement.
-  - [ ] `FinesFacade` is exported from `FinesModule` with `hasUnpaidFines(memberId, tx?)` and `recordFine({ loanId, memberId, lateDays }, tx)`.
-  - [ ] `fines` depends only on `common` and `@mini-library/shared` (no imports from `auth`, `catalog`, or `loans`).
-  - [ ] Lint, typecheck, and all Vitest unit + integration tests for `apps/api` pass.
+  - [x] Pure `domain/` calculation enforces `lateDays * 5 EGP` with no grace period and no cap, tested directly with Vitest.
+  - [x] `GET /api/fines/me` enforces `MEMBER` role (`403 FORBIDDEN_ROLE` for `LIBRARIAN`, `401 UNAUTHENTICATED` for guests), filters by optional `status`, paginates properly, and returns accurate `summary: { unpaidCount, totalUnpaidEgp }`.
+  - [x] `GET /api/fines` enforces `LIBRARIAN` role (`403 FORBIDDEN_ROLE` for `MEMBER`), supports `status` and `q` filters, and returns paginated `LibrarianFineResponse[]` with `member`, `loan`, and `book` summaries.
+  - [x] `POST /api/fines/:id/pay` enforces `LIBRARIAN` role, atomically transitions `UNPAID -> PAID` with `paidAt` and `paidByLibrarianId`, returns `200 { fine }` matching `PayFineResponseSchema`, returns `404 FINE_NOT_FOUND` for unknown IDs, and returns `409 FINE_ALREADY_PAID` on double-settlement.
+  - [x] `FinesFacade` is exported from `FinesModule` with `hasUnpaidFines(memberId, tx?)` and `recordFine({ loanId, memberId, lateDays }, tx)`.
+  - [x] `fines` depends only on `common` and `@mini-library/shared` (no imports from `auth`, `catalog`, or `loans`).
+  - [x] Lint, typecheck, and all Vitest unit + integration tests for `apps/api` pass.
 
 ## Why
 

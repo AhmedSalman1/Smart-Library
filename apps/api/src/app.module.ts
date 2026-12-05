@@ -8,6 +8,7 @@ import { PrismaModule } from './common/prisma/index.js';
 import { createStandardSchemaValidationPipe } from './common/validation/index.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { CatalogModule } from './modules/catalog/catalog.module.js';
+import { FinesModule } from './modules/fines/fines.module.js';
 
 @Module({
   imports: [
@@ -29,6 +30,7 @@ import { CatalogModule } from './modules/catalog/catalog.module.js';
     PrismaModule,
     AuthModule,
     CatalogModule,
+    FinesModule,
   ],
   providers: [
     {
