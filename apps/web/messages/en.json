@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Mini Library",
+    "appName": "Smart Library",
     "appTagline": "Browse, borrow, and manage books with ease.",
     "loading": "Loading...",
     "cancel": "Cancel",
@@ -16,7 +16,7 @@
     "switchToDarkMode": "Switch to dark mode",
     "switchToArabic": "Switch language to Arabic",
     "switchToEnglish": "Switch language to English",
-    "placeholderTitle": "Mini Library Web Shell",
+    "placeholderTitle": "Smart Library Web Shell",
     "placeholderDescription": "The design system, dual theme, and EN/AR RTL foundation are ready. The public book catalog is coming next."
   },
   "nav": {
@@ -29,14 +29,30 @@
     "register": "Register",
     "signOut": "Sign Out",
     "openMenu": "Open navigation menu",
-    "closeMenu": "Close navigation menu"
+    "closeMenu": "Close navigation menu",
+    "primaryNavigation": "Primary navigation",
+    "mobileNavigation": "Mobile navigation"
   },
   "auth": {
     "signInTitle": "Sign in to your account",
+    "signInDescription": "Access your loans, fines, or librarian workspace.",
     "registerTitle": "Create a member account",
+    "registerDescription": "Join Smart Library to borrow books and track your loans.",
     "fullName": "Full Name",
+    "fullNamePlaceholder": "Enter your full name",
     "email": "Email Address",
+    "emailPlaceholder": "you@example.com",
     "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "passwordHint": "Must be at least 8 characters.",
+    "signInAction": "Sign In",
+    "signingIn": "Signing in...",
+    "registerAction": "Create Account",
+    "creatingAccount": "Creating account...",
+    "noAccountPrompt": "Don't have an account?",
+    "createAccountLink": "Register",
+    "hasAccountPrompt": "Already have an account?",
+    "signInLink": "Sign In",
     "roleMember": "Member",
     "roleLibrarian": "Librarian"
   },

@@ -3,7 +3,7 @@
 ## Metadata
 
 - **ID:** `TASK-010`
-- **Status:** Ready
+- **Status:** Done
 - **Area:** Frontend
 - **Related PRDs:** P001
 - **Related TDRs:** T002, T005, T006, T007
@@ -44,14 +44,14 @@
   - Librarian self-registration (explicitly forbidden per P001; registration creates `MEMBER` accounts only).
   - Public catalog UI (`TASK-011`) and Member/Librarian loan & fine pages (subsequent tasks).
 - **Acceptance Criteria:**
-  - [ ] `/register` validates `fullName`, `email`, and `password` with `RegisterMemberSchema`, calls `POST /api/auth/register`, displays localized field/domain errors (e.g., `EMAIL_ALREADY_EXISTS`), updates `useAuth` cache, and redirects to `/`.
-  - [ ] `/login` validates `email` and `password` with `LoginSchema`, calls `POST /api/auth/login`, displays localized `INVALID_CREDENTIALS` errors on failure, updates `useAuth` cache, and redirects `MEMBER` to `/` and `LIBRARIAN` to `/librarian/loans` (or safe internal `next` path).
-  - [ ] `POST /api/auth/logout` clears the session cookie, resets `useAuth` state to signed-out, and clears user-scoped query caches.
-  - [ ] `AppHeader` renders role-aware links for Guest, Member, and Librarian alongside `LanguageToggle` and `ThemeToggle`, with an RTL-aware mobile `Sheet` menu and CSS logical properties only.
-  - [ ] `RoleGate` handles loading, unauthenticated redirect to `/login`, and wrong-role redirect without duplicating backend security logic.
-  - [ ] All UI copy, labels, buttons, and validation/domain errors render cleanly in both English (LTR) and Arabic (RTL) and in both Dark and Light modes.
-  - [ ] `src/app/(auth)/*` route files remain thin shells importing strictly from `@/features/auth` and `@/shared/*`.
-  - [ ] Lint, typecheck, and Vitest unit tests for `apps/web` all pass.
+  - [x] `/register` validates `fullName`, `email`, and `password` with `RegisterMemberSchema`, calls `POST /api/auth/register`, displays localized field/domain errors (e.g., `EMAIL_ALREADY_EXISTS`), updates `useAuth` cache, and redirects to `/`.
+  - [x] `/login` validates `email` and `password` with `LoginSchema`, calls `POST /api/auth/login`, displays localized `INVALID_CREDENTIALS` errors on failure, updates `useAuth` cache, and redirects `MEMBER` to `/` and `LIBRARIAN` to `/librarian/loans` (or safe internal `next` path).
+  - [x] `POST /api/auth/logout` clears the session cookie, resets `useAuth` state to signed-out, and clears user-scoped query caches.
+  - [x] `AppHeader` renders role-aware links for Guest, Member, and Librarian alongside `LanguageToggle` and `ThemeToggle`, with an RTL-aware mobile `Sheet` menu and CSS logical properties only.
+  - [x] `RoleGate` handles loading, unauthenticated redirect to `/login`, and wrong-role redirect without duplicating backend security logic.
+  - [x] All UI copy, labels, buttons, and validation/domain errors render cleanly in both English (LTR) and Arabic (RTL) and in both Dark and Light modes.
+  - [x] `src/app/(auth)/*` route files remain thin shells importing strictly from `@/features/auth` and `@/shared/*`.
+  - [x] Lint, typecheck, and Vitest unit tests for `apps/web` all pass.
 
 ## Why
 

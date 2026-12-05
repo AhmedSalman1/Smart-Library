@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages } from 'next-intl/server';
 import type { ReactNode } from 'react';
 
+import { AppHeader } from '@/features/auth';
 import { DEFAULT_LOCALE, getLocaleDirection, isLocale } from '@/i18n/config';
 import { AppProviders } from '@/shared/providers';
 import { cn } from '@/shared/utils';
@@ -32,7 +33,7 @@ const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
 });
 
 export const metadata: Metadata = {
-  title: 'Mini Library',
+  title: 'Smart Library',
   description: 'Browse, borrow, and manage books with ease.',
 };
 
@@ -58,7 +59,12 @@ export default async function RootLayout({ children }: RootLayoutProps) {
         className="min-h-screen bg-canvas font-sans text-body antialiased"
       >
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <AppProviders dir={dir}>{children}</AppProviders>
+          <AppProviders dir={dir}>
+            <div className="flex min-h-screen flex-col">
+              <AppHeader />
+              <div className="flex-1">{children}</div>
+            </div>
+          </AppProviders>
         </NextIntlClientProvider>
       </body>
     </html>
