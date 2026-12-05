@@ -1,7 +1,11 @@
 import { LIST_DEFAULT_PAGE_LIMIT } from '@mini-library/shared/common';
 import { describe, expect, it } from 'vitest';
 
-import { fineKeys, normalizeMemberFinesFilters } from './fine-keys';
+import {
+  fineKeys,
+  normalizeLibrarianFinesFilters,
+  normalizeMemberFinesFilters,
+} from './fine-keys';
 
 describe('fine-keys', () => {
   it('normalizes default member fine filters', () => {
@@ -25,6 +29,32 @@ describe('fine-keys', () => {
     });
   });
 
+  it('normalizes librarian fine filters with trimmed search and default pagination', () => {
+    expect(normalizeLibrarianFinesFilters()).toEqual({
+      page: 1,
+      limit: LIST_DEFAULT_PAGE_LIMIT,
+    });
+
+    expect(
+      normalizeLibrarianFinesFilters({
+        status: 'UNPAID',
+        q: '  ali  ',
+        page: 2,
+        limit: 15,
+      }),
+    ).toEqual({
+      status: 'UNPAID',
+      q: 'ali',
+      page: 2,
+      limit: 15,
+    });
+
+    expect(normalizeLibrarianFinesFilters({ q: '   ' })).toEqual({
+      page: 1,
+      limit: LIST_DEFAULT_PAGE_LIMIT,
+    });
+  });
+
   it('builds stable hierarchical query keys', () => {
     expect(fineKeys.all).toEqual(['fines']);
     expect(fineKeys.myLists()).toEqual(['fines', 'me']);
@@ -38,6 +68,16 @@ describe('fine-keys', () => {
       'fines',
       'librarian',
       { status: 'UNPAID', q: 'ali' },
+    ]);
+    expect(fineKeys.allList({ status: 'UNPAID', q: ' ali ' })).toEqual([
+      'fines',
+      'librarian',
+      {
+        status: 'UNPAID',
+        q: 'ali',
+        page: 1,
+        limit: LIST_DEFAULT_PAGE_LIMIT,
+      },
     ]);
   });
 });

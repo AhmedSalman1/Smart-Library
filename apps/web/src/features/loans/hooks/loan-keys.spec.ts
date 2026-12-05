@@ -1,7 +1,11 @@
 import { LIST_DEFAULT_PAGE_LIMIT } from '@mini-library/shared/common';
 import { describe, expect, it } from 'vitest';
 
-import { loanKeys, normalizeMemberLoansFilters } from './loan-keys';
+import {
+  loanKeys,
+  normalizeLibrarianLoansFilters,
+  normalizeMemberLoansFilters,
+} from './loan-keys';
 
 describe('loan-keys', () => {
   it('normalizes default member loan filters', () => {
@@ -25,6 +29,36 @@ describe('loan-keys', () => {
     });
   });
 
+  it('normalizes librarian loan filters with trimmed search and default pagination', () => {
+    expect(normalizeLibrarianLoansFilters()).toEqual({
+      overdueOnly: false,
+      page: 1,
+      limit: LIST_DEFAULT_PAGE_LIMIT,
+    });
+
+    expect(
+      normalizeLibrarianLoansFilters({
+        status: 'ACTIVE',
+        overdueOnly: true,
+        q: '  ali@example.com  ',
+        page: 3,
+        limit: 15,
+      }),
+    ).toEqual({
+      status: 'ACTIVE',
+      overdueOnly: true,
+      q: 'ali@example.com',
+      page: 3,
+      limit: 15,
+    });
+
+    expect(normalizeLibrarianLoansFilters({ q: '   ' })).toEqual({
+      overdueOnly: false,
+      page: 1,
+      limit: LIST_DEFAULT_PAGE_LIMIT,
+    });
+  });
+
   it('builds stable hierarchical query keys', () => {
     expect(loanKeys.all).toEqual(['loans']);
     expect(loanKeys.myLists()).toEqual(['loans', 'me']);
@@ -38,6 +72,16 @@ describe('loan-keys', () => {
       'loans',
       'librarian',
       { overdueOnly: true },
+    ]);
+    expect(loanKeys.allList({ overdueOnly: true, q: ' clean ' })).toEqual([
+      'loans',
+      'librarian',
+      {
+        overdueOnly: true,
+        q: 'clean',
+        page: 1,
+        limit: LIST_DEFAULT_PAGE_LIMIT,
+      },
     ]);
   });
 });

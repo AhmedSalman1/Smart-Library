@@ -3,7 +3,7 @@
 ## Metadata
 
 - **ID:** `TASK-014`
-- **Status:** Ready
+- **Status:** Done
 - **Area:** Frontend
 - **Related PRDs:** P004, P005
 - **Related TDRs:** T002, T005, T006, T007
@@ -52,14 +52,14 @@
   - Fine waivers, partial payments, or online payment gateways (out of scope per P005).
   - Loan renewals or lost/damaged book workflows (out of scope per P004).
 - **Acceptance Criteria:**
-  - [ ] `/librarian/loans` and `/librarian/fines` are guarded by `RoleGate` (`allowedRoles={['LIBRARIAN']}`), redirecting Guests to `/login?next=<pathname>` and Members to `/`.
-  - [ ] `/librarian/loans` supports searching (`q`), filtering by `status` and `overdueOnly`, pagination, and confirming returns via a confirmation dialog backed by `POST /api/loans/:id/return`.
-  - [ ] Confirming a return invalidates `loanKeys`, `catalogKeys`, and `fineKeys`, updates the table row to `RETURNED`, and displays localized feedback noting any finalized overdue fine (`lateDays`, `amountEgp`) when late.
-  - [ ] `/librarian/fines` supports searching (`q`), filtering by `status` (`UNPAID` / `PAID`), pagination, and settling unpaid fines via a confirmation dialog backed by `POST /api/fines/:id/pay`.
-  - [ ] Marking a fine paid invalidates `fineKeys`, updates the row to `PAID` with its Cairo-formatted `paidAt` timestamp, and handles `FINE_ALREADY_PAID` / `LOAN_ALREADY_RETURNED` gracefully with localized error copy.
-  - [ ] Both tables follow `Engineering/design-system/components.md` Section 7 (`10px` bordered `bg-surface`, `1px` dividers, zero drop shadows, CSS logical properties only) and render cleanly in EN (LTR), AR (RTL), Dark mode, and Light mode.
-  - [ ] `src/app/(librarian)/librarian/loans/page.tsx` and `src/app/(librarian)/librarian/fines/page.tsx` remain thin shells importing strictly from `@/features/loans` and `@/features/fines`.
-  - [ ] Lint, typecheck, and Vitest unit tests for `apps/web` all pass.
+  - [x] `/librarian/loans` and `/librarian/fines` are guarded by `RoleGate` (`allowedRoles={['LIBRARIAN']}`), redirecting Guests to `/login?next=<pathname>` and Members to `/`.
+  - [x] `/librarian/loans` supports searching (`q`), filtering by `status` and `overdueOnly`, pagination, and confirming returns via a confirmation dialog backed by `POST /api/loans/:id/return`.
+  - [x] Confirming a return invalidates `loanKeys`, `catalogKeys`, and `fineKeys`, updates the table row to `RETURNED`, and displays localized feedback noting any finalized overdue fine (`lateDays`, `amountEgp`) when late.
+  - [x] `/librarian/fines` supports searching (`q`), filtering by `status` (`UNPAID` / `PAID`), pagination, and settling unpaid fines via a confirmation dialog backed by `POST /api/fines/:id/pay`.
+  - [x] Marking a fine paid invalidates `fineKeys`, updates the row to `PAID` with its Cairo-formatted `paidAt` timestamp, and handles `FINE_ALREADY_PAID` / `LOAN_ALREADY_RETURNED` gracefully with localized error copy.
+  - [x] Both tables follow `Engineering/design-system/components.md` Section 7 (`10px` bordered `bg-surface`, `1px` dividers, zero drop shadows, CSS logical properties only) and render cleanly in EN (LTR), AR (RTL), Dark mode, and Light mode.
+  - [x] `src/app/(librarian)/librarian/loans/page.tsx` and `src/app/(librarian)/librarian/fines/page.tsx` remain thin shells importing strictly from `@/features/loans` and `@/features/fines`.
+  - [x] Lint, typecheck, and Vitest unit tests for `apps/web` all pass.
 
 ## Why
 
