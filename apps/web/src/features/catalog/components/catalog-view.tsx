@@ -139,6 +139,7 @@ export function CatalogView({
             setSelectedBookId(null);
           }
         }}
+        renderAction={renderBookAction}
       />
     </main>
   );

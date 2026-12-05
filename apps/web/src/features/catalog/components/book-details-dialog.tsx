@@ -1,7 +1,9 @@
 'use client';
 
+import type { BookResponse } from '@mini-library/shared/catalog';
 import { AlertCircle, BookOpen, Calendar, Hash, Layers } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
 
 import { ApiError } from '@/shared/api';
 import {
@@ -24,9 +26,15 @@ export interface BookDetailsDialogProps {
   bookId: string | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  renderAction?: (book: BookResponse) => ReactNode;
 }
 
-export function BookDetailsDialog({ bookId, open, onOpenChange }: BookDetailsDialogProps) {
+export function BookDetailsDialog({
+  bookId,
+  open,
+  onOpenChange,
+  renderAction,
+}: BookDetailsDialogProps) {
   const t = useTranslations('catalog');
   const tCommon = useTranslations('common');
   const tErrors = useTranslations('errors');
@@ -150,6 +158,7 @@ export function BookDetailsDialog({ bookId, open, onOpenChange }: BookDetailsDia
                   {tCommon('close')}
                 </Button>
               </DialogClose>
+              {renderAction ? renderAction(book) : null}
             </DialogFooter>
           </div>
         )}

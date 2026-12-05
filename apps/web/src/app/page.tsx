@@ -1,7 +1,11 @@
-import { CatalogView, fetchInitialCatalogData } from '@/features/catalog';
+import { fetchInitialCatalogData } from '@/features/catalog';
+
+import { CatalogWithBorrowing } from './_components/catalog-with-borrowing';
 
 export default async function HomePage() {
   const { initialBooks, initialCategories } = await fetchInitialCatalogData();
 
-  return <CatalogView initialBooks={initialBooks} initialCategories={initialCategories} />;
+  return (
+    <CatalogWithBorrowing initialBooks={initialBooks} initialCategories={initialCategories} />
+  );
 }

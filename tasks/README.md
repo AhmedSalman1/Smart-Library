@@ -31,10 +31,13 @@ This directory contains planned implementation tasks for the **Mini Library** sy
 | TASK-009 | Bootstrap `apps/web` Next.js 16 Shell, Design System, i18n/RTL & API Client | Done | Scaffold `apps/web` with `/api/*` rewrites, Tailwind v4 dual-theme tokens, `next-intl` EN/AR RTL, motion presets, `shadcn/ui` primitives, and typed `apiFetch`. | [TASK-009-bootstrap-web-shell-design-system-and-i18n.md](./TASK-009-bootstrap-web-shell-design-system-and-i18n.md) |
 | TASK-010 | Implement Frontend `auth` Feature & App Navigation Shell (`/login`, `/register`, `RoleGate`) | Done | Implement Member registration, login/logout hooks, `RoleGate` UX guard, and the role-aware responsive header with theme/language toggles in `apps/web`. | [TASK-010-implement-frontend-auth-and-navigation-shell.md](./TASK-010-implement-frontend-auth-and-navigation-shell.md) |
 | TASK-011 | Implement Frontend `catalog` Feature & Public Book Browsing (`/`, Search, Filters & Details) | Done | Implement the hybrid-rendered public catalog page with title/author search, category and availability filters, pagination, and book details dialog in `apps/web`. | [TASK-011-implement-frontend-catalog-and-book-browsing.md](./TASK-011-implement-frontend-catalog-and-book-browsing.md) |
+| TASK-012 | Implement Frontend Member Borrowing & My Loans (`BorrowButton` & `/my-loans`) | Done | Implement Member instant borrowing (`BorrowButton` + Confirm Borrow dialog) wired into the catalog and the `/my-loans` dashboard with KPI cards and overdue tracking. | [TASK-012-implement-frontend-member-borrowing-and-my-loans.md](./TASK-012-implement-frontend-member-borrowing-and-my-loans.md) |
+| TASK-013 | Implement Frontend Member Fines (`/my-fines`) | Ready | Implement the Member `/my-fines` page with EGP KPI summary cards, unpaid borrowing-block banner, status filtering, and Cairo-formatted fine history. | [TASK-013-implement-frontend-member-fines.md](./TASK-013-implement-frontend-member-fines.md) |
+| TASK-014 | Implement Frontend Librarian Workspace (`/librarian/loans` & `/librarian/fines`) | Ready | Implement the Librarian-only returns table and fine settlement table with search/filters, confirmation dialogs, and cross-feature cache invalidation. | [TASK-014-implement-frontend-librarian-workspace.md](./TASK-014-implement-frontend-librarian-workspace.md) |
 
 ## Adding a New Task
 
 1. Check the **Task Index** above for any similar task that was already planned or solved.
-2. Pick the next available ID (currently `TASK-012`).
+2. Pick the next available ID (currently `TASK-015`).
 3. Copy [`_template.md`](./_template.md) to `TASK-<NNN>-<short-kebab-title>.md` and fill out all sections in order (**Metadata**, **What**, **Why**, **How**, **Impacted Docs/Contracts**, **Open Questions**).
 4. Add a single row with a one-line description to the **Task Index** table above.
