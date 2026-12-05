@@ -3,7 +3,7 @@
 ## Metadata
 
 - **ID:** `TASK-013`
-- **Status:** Ready
+- **Status:** Done
 - **Area:** Frontend
 - **Related PRDs:** P005, P003
 - **Related TDRs:** T002, T005, T006, T007
@@ -40,13 +40,13 @@
   - Librarian `/librarian/fines` table and `POST /api/fines/:id/pay` (`TASK-014`).
   - Fine waivers or discounts (out of scope per P005).
 - **Acceptance Criteria:**
-  - [ ] `/my-fines` is guarded by `RoleGate` (`allowedRoles={['MEMBER']}`), redirecting Guests to `/login?next=/my-fines` and Librarians to `/librarian/fines`.
-  - [ ] `FinesSummary` renders `20px` Feature KPI cards displaying `summary.unpaidCount` and `summary.totalUnpaidEgp` formatted in localized EGP (`5 EGP` / `5 ج.م`), plus a borrowing-block banner whenever `unpaidCount > 0`.
-  - [ ] Filtering by `All`, `UNPAID`, or `PAID` calls `GET /api/fines/me` with the matching `status` parameter and resets to page `1`.
-  - [ ] Each fine card renders book title, author, `lateDays`, formatted `amountEgp`, semantic `UNPAID` (`destructive`) or `PAID` (`success`) badge, and Cairo-formatted timestamps (`createdAt` and `paidAt` when paid).
-  - [ ] Loading skeletons, empty state, error state with retry, and pagination render cleanly in both English (LTR) and Arabic (RTL) using CSS logical properties only, and in both Dark and Light modes.
-  - [ ] `src/app/(member)/my-fines/page.tsx` remains a thin shell importing strictly from `@/features/fines`.
-  - [ ] Lint, typecheck, and Vitest unit tests for `apps/web` all pass.
+  - [x] `/my-fines` is guarded by `RoleGate` (`allowedRoles={['MEMBER']}`), redirecting Guests to `/login?next=/my-fines` and Librarians to `/librarian/fines`.
+  - [x] `FinesSummary` renders `20px` Feature KPI cards displaying `summary.unpaidCount` and `summary.totalUnpaidEgp` formatted in localized EGP (`5 EGP` / `5 ج.م`), plus a borrowing-block banner whenever `unpaidCount > 0`.
+  - [x] Filtering by `All`, `UNPAID`, or `PAID` calls `GET /api/fines/me` with the matching `status` parameter and resets to page `1`.
+  - [x] Each fine card renders book title, author, `lateDays`, formatted `amountEgp`, semantic `UNPAID` (`destructive`) or `PAID` (`success`) badge, and Cairo-formatted timestamps (`createdAt` and `paidAt` when paid).
+  - [x] Loading skeletons, empty state, error state with retry, and pagination render cleanly in both English (LTR) and Arabic (RTL) using CSS logical properties only, and in both Dark and Light modes.
+  - [x] `src/app/(member)/my-fines/page.tsx` remains a thin shell importing strictly from `@/features/fines`.
+  - [x] Lint, typecheck, and Vitest unit tests for `apps/web` all pass.
 
 ## Why
 
