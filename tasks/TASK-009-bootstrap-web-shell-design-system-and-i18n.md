@@ -3,7 +3,7 @@
 ## Metadata
 
 - **ID:** `TASK-009`
-- **Status:** Ready
+- **Status:** Done
 - **Area:** Frontend
 - **Related PRDs:** P001, P002, P003, P004, P005
 - **Related TDRs:** T001, T002, T005, T006, T007
@@ -40,15 +40,15 @@
   - App navigation bar with role-aware links (handled in `TASK-010` alongside `useAuth`).
   - Next.js Server Actions or direct Prisma/database access (explicitly forbidden by T002).
 - **Acceptance Criteria:**
-  - [ ] `apps/web` is registered in the pnpm workspace, imports `@mini-library/shared`, and configures `/api/:path*` rewrites in `next.config.ts`.
-  - [ ] Root layout renders `<html lang={locale} dir={dir} suppressHydrationWarning>` from the `NEXT_LOCALE` cookie (`en` LTR default, `ar` RTL) with `Inter`, `Montserrat`, and `IBM Plex Sans Arabic` fonts loaded via `next/font/google`.
-  - [ ] `ThemeProvider` (`defaultTheme="dark"`, `enableSystem={false}`, `attribute="class"`), Radix `DirectionProvider`, `NextIntlClientProvider`, TanStack `QueryClientProvider`, and Framer Motion `MotionConfig` (`reducedMotion="user"`) are wired cleanly in `src/shared/providers/`.
-  - [ ] `globals.css` matches `Engineering/design-system/tokens.css`, and all `src/shared/ui/` primitives use semantic tokens and CSS logical properties with zero hardcoded hex values and zero physical `left`/`right`/`ml-*`/`mr-*`/`pl-*`/`pr-*`/`text-left`/`text-right` classes.
-  - [ ] `ThemeToggle` and `LanguageToggle` match `Engineering/design-system/components.md` Section 2 (flat `1px`-bordered `50px` pills, hydration-safe icon rendering, cookie update + `router.refresh()`).
-  - [ ] `apiFetch` sends `credentials: 'include'`, handles `204`, and parses error responses into typed `ApiError` objects validated against `ApiErrorResponseSchema`.
-  - [ ] `messages/en.json` and `messages/ar.json` contain matching keys for every code in `ERROR_CODES` (`@mini-library/shared/common`).
-  - [ ] `src/shared/` contains zero imports from `src/features/` or `src/app/`.
-  - [ ] Lint, typecheck, and Vitest unit tests for `apps/web` all pass.
+  - [x] `apps/web` is registered in the pnpm workspace, imports `@mini-library/shared`, and configures `/api/:path*` rewrites in `next.config.ts`.
+  - [x] Root layout renders `<html lang={locale} dir={dir} suppressHydrationWarning>` from the `NEXT_LOCALE` cookie (`en` LTR default, `ar` RTL) with `Inter`, `Montserrat`, and `IBM Plex Sans Arabic` fonts loaded via `next/font/google`.
+  - [x] `ThemeProvider` (`defaultTheme="dark"`, `enableSystem={false}`, `attribute="class"`), Radix `DirectionProvider`, `NextIntlClientProvider`, TanStack `QueryClientProvider`, and Framer Motion `MotionConfig` (`reducedMotion="user"`) are wired cleanly in `src/shared/providers/`.
+  - [x] `globals.css` matches `Engineering/design-system/tokens.css`, and all `src/shared/ui/` primitives use semantic tokens and CSS logical properties with zero hardcoded hex values and zero physical `left`/`right`/`ml-*`/`mr-*`/`pl-*`/`pr-*`/`text-left`/`text-right` classes.
+  - [x] `ThemeToggle` and `LanguageToggle` match `Engineering/design-system/components.md` Section 2 (flat `1px`-bordered `50px` pills, hydration-safe icon rendering, cookie update + `router.refresh()`).
+  - [x] `apiFetch` sends `credentials: 'include'`, handles `204`, and parses error responses into typed `ApiError` objects validated against `ApiErrorResponseSchema`.
+  - [x] `messages/en.json` and `messages/ar.json` contain matching keys for every code in `ERROR_CODES` (`@mini-library/shared/common`).
+  - [x] `src/shared/` contains zero imports from `src/features/` or `src/app/`.
+  - [x] Lint, typecheck, and Vitest unit tests for `apps/web` all pass.
 
 ## Why
 

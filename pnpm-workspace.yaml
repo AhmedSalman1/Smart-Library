@@ -3,6 +3,7 @@ packages:
   - 'packages/*'
 
 allowBuilds:
+  '@parcel/watcher': true
   '@prisma/engines': true
   '@swc/core': true
   argon2: true

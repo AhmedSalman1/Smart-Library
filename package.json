@@ -7,6 +7,9 @@
     "node": ">=24 <25"
   },
   "scripts": {
+    "dev": "pnpm -r --parallel --if-present dev",
+    "dev:api": "pnpm --filter @mini-library/api dev",
+    "dev:web": "pnpm --filter @mini-library/web dev",
     "lint": "eslint . && pnpm -r --if-present lint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
