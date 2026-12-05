@@ -28,10 +28,13 @@ This directory contains planned implementation tasks for the **Mini Library** sy
 | TASK-006 | Implement Backend `catalog` Module (`books`, `categories`, `CatalogFacade`) | Done | Implement public catalog search/filter, distinct categories, book details slices, and transactional `CatalogFacade` in `apps/api`. | [TASK-006-implement-backend-catalog-module.md](./TASK-006-implement-backend-catalog-module.md) |
 | TASK-007 | Implement Backend `fines` Module (`domain`, `list`, `pay-fine`, `FinesFacade`) | Done | Implement pure overdue fine calculation, Member/Librarian fine listing, atomic Librarian fine settlement, and `FinesFacade` in `apps/api`. | [TASK-007-implement-backend-fines-module.md](./TASK-007-implement-backend-fines-module.md) |
 | TASK-008 | Implement Backend `loans` Module (`borrow`, `return`, `list-my`, `list-all`) | Done | Implement atomic Member borrowing, Librarian-only returns with fine finalization, overdue domain rules, and Member/Librarian loan listings in `apps/api`. | [TASK-008-implement-backend-loans-module.md](./TASK-008-implement-backend-loans-module.md) |
+| TASK-009 | Bootstrap `apps/web` Next.js 16 Shell, Design System, i18n/RTL & API Client | Ready | Scaffold `apps/web` with `/api/*` rewrites, Tailwind v4 dual-theme tokens, `next-intl` EN/AR RTL, motion presets, `shadcn/ui` primitives, and typed `apiFetch`. | [TASK-009-bootstrap-web-shell-design-system-and-i18n.md](./TASK-009-bootstrap-web-shell-design-system-and-i18n.md) |
+| TASK-010 | Implement Frontend `auth` Feature & App Navigation Shell (`/login`, `/register`, `RoleGate`) | Ready | Implement Member registration, login/logout hooks, `RoleGate` UX guard, and the role-aware responsive header with theme/language toggles in `apps/web`. | [TASK-010-implement-frontend-auth-and-navigation-shell.md](./TASK-010-implement-frontend-auth-and-navigation-shell.md) |
+| TASK-011 | Implement Frontend `catalog` Feature & Public Book Browsing (`/`, Search, Filters & Details) | Ready | Implement the hybrid-rendered public catalog page with title/author search, category and availability filters, pagination, and book details dialog in `apps/web`. | [TASK-011-implement-frontend-catalog-and-book-browsing.md](./TASK-011-implement-frontend-catalog-and-book-browsing.md) |
 
 ## Adding a New Task
 
 1. Check the **Task Index** above for any similar task that was already planned or solved.
-2. Pick the next available ID (currently `TASK-009`).
+2. Pick the next available ID (currently `TASK-012`).
 3. Copy [`_template.md`](./_template.md) to `TASK-<NNN>-<short-kebab-title>.md` and fill out all sections in order (**Metadata**, **What**, **Why**, **How**, **Impacted Docs/Contracts**, **Open Questions**).
 4. Add a single row with a one-line description to the **Task Index** table above.
