@@ -3,10 +3,10 @@ import createNextIntlPlugin from 'next-intl/plugin';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
-const apiBaseUrl = (process.env.API_BASE_URL ?? 'http://localhost:3001').replace(/\/$/, '');
-
 const nextConfig: NextConfig = {
+  output: 'standalone',
   async rewrites() {
+    const apiBaseUrl = (process.env.API_BASE_URL ?? 'http://localhost:3001').replace(/\/$/, '');
     return [
       {
         source: '/api/:path*',

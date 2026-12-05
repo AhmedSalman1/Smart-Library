@@ -1,0 +1,40 @@
+# Dependencies & caches
+node_modules
+**/node_modules
+.pnpm-store
+**/.pnpm-store
+
+# Build outputs
+**/dist
+**/build
+**/out
+**/.next
+**/*.tsbuildinfo
+apps/api/src/generated
+apps/api/prisma/generated
+
+# Git & editor files
+.git
+.gitignore
+.vscode
+.idea
+.codegraph
+
+# Env & secrets
+.env
+.env.local
+.env.*.local
+
+# Tests, coverage & logs
+coverage
+**/coverage
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Docs & planning artifacts (not needed in Docker build context)
+PRDs
+TDRs
+Engineering
+tasks
+.agents

@@ -3,7 +3,7 @@
 ## Metadata
 
 - **ID:** `TASK-015`
-- **Status:** Ready
+- **Status:** Done
 - **Area:** Infra
 - **Related PRDs:** P001, P002, P003, P004, P005
 - **Related TDRs:** T001, T002, T003, T004
@@ -26,12 +26,12 @@
   - Reverse-proxy TLS termination / Nginx / Caddy setup.
   - Application metrics, distributed tracing, or external log aggregation.
 - **Acceptance Criteria:**
-  - [ ] `GET /api/health` is publicly accessible (bypasses `JwtAuthGuard`), runs a live PostgreSQL `SELECT 1` check, and returns `200 { status: "ok", db: "up" }` when healthy or `503 { status: "degraded", db: "down" }` when degraded.
-  - [ ] Root `pnpm build` succeeds cleanly across `packages/shared`, `apps/api`, and `apps/web` with zero TypeScript or bundler errors.
-  - [ ] Multi-stage Dockerfiles (`apps/api/Dockerfile`, `apps/web/Dockerfile`) build cleanly on Node 24 LTS and run as non-root users with working healthchecks.
-  - [ ] `docker-compose.prod.yml` boots `postgres` (PostgreSQL 17), `api`, and `web` cleanly without altering local dev `docker-compose.yml`, with `web` proxying `/api/*` to `api`.
-  - [ ] `.env.example` documents all required runtime environment variables (including `API_BASE_URL`, `CORS_ORIGIN`, `COOKIE_SECURE`).
-  - [ ] Lint, typecheck, and Vitest tests pass across affected workspaces.
+  - [x] `GET /api/health` is publicly accessible (bypasses `JwtAuthGuard`), runs a live PostgreSQL `SELECT 1` check, and returns `200 { status: "ok", db: "up" }` when healthy or `503 { status: "degraded", db: "down" }` when degraded.
+  - [x] Root `pnpm build` succeeds cleanly across `packages/shared`, `apps/api`, and `apps/web` with zero TypeScript or bundler errors.
+  - [x] Multi-stage Dockerfiles (`apps/api/Dockerfile`, `apps/web/Dockerfile`) build cleanly on Node 24 LTS and run as non-root users with working healthchecks.
+  - [x] `docker-compose.prod.yml` boots `postgres` (PostgreSQL 17), `api`, and `web` cleanly without altering local dev `docker-compose.yml`, with `web` proxying `/api/*` to `api`.
+  - [x] `.env.example` documents all required runtime environment variables (including `API_BASE_URL`, `CORS_ORIGIN`, `COOKIE_SECURE`).
+  - [x] Lint, typecheck, and Vitest tests pass across affected workspaces.
 
 ## Why
 

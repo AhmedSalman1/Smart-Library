@@ -4,6 +4,7 @@ import { JwtModule } from '@nestjs/jwt';
 import { JwtAuthGuard, RolesGuard } from './common/auth/index.js';
 import { AppConfigModule, AppConfigService } from './common/config/index.js';
 import { HttpErrorFilter } from './common/errors/index.js';
+import { HealthModule } from './common/health/index.js';
 import { PrismaModule } from './common/prisma/index.js';
 import { createStandardSchemaValidationPipe } from './common/validation/index.js';
 import { AuthModule } from './modules/auth/auth.module.js';
@@ -29,6 +30,7 @@ import { LoansModule } from './modules/loans/loans.module.js';
       }),
     }),
     PrismaModule,
+    HealthModule,
     AuthModule,
     CatalogModule,
     FinesModule,
