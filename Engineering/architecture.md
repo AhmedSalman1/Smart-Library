@@ -32,6 +32,9 @@ flowchart LR
 
 ```text
 .
+├── .github/
+│   └── workflows/
+│       └── ci.yml                # GitHub Actions CI (Node 24 + pnpm + Postgres 17; manual Playwright E2E)
 ├── PRDs/                         # Approved business decisions (P001–P005)
 ├── TDRs/                         # Approved stack decisions (T001–T007)
 ├── Engineering/                  # Architecture, DB design, API contracts, Design System
@@ -40,15 +43,18 @@ flowchart LR
 │   ├── api-contracts.md
 │   └── design-system/            # README.md, tokens.css, components.md, motion.md
 ├── apps/
-│   ├── api/                      # NestJS 12 standalone REST API (native ESM + Vitest + Prisma)
-│   └── web/                      # Next.js 16 pure frontend client (TanStack Query + rewrites)
+│   ├── api/                      # NestJS 12 standalone REST API (native ESM + Vitest + Prisma + Dockerfile)
+│   └── web/                      # Next.js 16 pure frontend client (TanStack Query + rewrites + Dockerfile)
 ├── packages/
 │   └── shared/                   # Zod v4 schemas, inferred TS types, domain constants
-├── docker-compose.yml            # Local PostgreSQL 17 container (T004)
+├── e2e/                          # Full-stack Playwright browser E2E suite (Chromium default)
+├── docker-compose.yml            # Local PostgreSQL 17 dev container (T004)
+├── docker-compose.prod.yml       # Production stack orchestration (postgres + api + web)
 ├── pnpm-workspace.yaml           # Workspace definition (apps/*, packages/*)
 ├── package.json                  # Root scripts, Node 24 LTS engines, ESLint + Prettier
 ├── tsconfig.base.json            # Shared ESM TypeScript compiler baseline
-└── .nvmrc                        # Pinned Node.js 24 LTS
+├── .nvmrc                        # Pinned Node.js 24 LTS
+└── README.md                     # Developer quick-start, scripts, and operational runbook
 ```
 
 ### Workspace Dependency Rules
@@ -92,6 +98,7 @@ apps/api/
 │   ├── app.module.ts             # Root module wiring common + domain modules
 │   ├── common/                   # Cross-cutting technical infrastructure (NO business rules)
 │   │   ├── config/               # Typed env validation (Zod v4)
+│   │   ├── health/               # Public GET /api/health readiness endpoint (PostgreSQL SELECT 1)
 │   │   ├── prisma/               # PrismaModule & PrismaService (sole DB gateway)
 │   │   ├── auth/                 # JwtAuthGuard, RolesGuard, @Roles(), @CurrentUser(), @Public()
 │   │   ├── time/                 # Africa/Cairo date helpers using date-fns + @date-fns/tz (T003)

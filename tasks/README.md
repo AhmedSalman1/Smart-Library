@@ -34,10 +34,13 @@ This directory contains planned implementation tasks for the **Mini Library** sy
 | TASK-012 | Implement Frontend Member Borrowing & My Loans (`BorrowButton` & `/my-loans`) | Done | Implement Member instant borrowing (`BorrowButton` + Confirm Borrow dialog) wired into the catalog and the `/my-loans` dashboard with KPI cards and overdue tracking. | [TASK-012-implement-frontend-member-borrowing-and-my-loans.md](./TASK-012-implement-frontend-member-borrowing-and-my-loans.md) |
 | TASK-013 | Implement Frontend Member Fines (`/my-fines`) | Done | Implement the Member `/my-fines` page with EGP KPI summary cards, unpaid borrowing-block banner, status filtering, and Cairo-formatted fine history. | [TASK-013-implement-frontend-member-fines.md](./TASK-013-implement-frontend-member-fines.md) |
 | TASK-014 | Implement Frontend Librarian Workspace (`/librarian/loans` & `/librarian/fines`) | Done | Implement the Librarian-only returns table and fine settlement table with search/filters, confirmation dialogs, and cross-feature cache invalidation. | [TASK-014-implement-frontend-librarian-workspace.md](./TASK-014-implement-frontend-librarian-workspace.md) |
+| TASK-015 | Add API Health Check Endpoint & Production Docker Packaging | Ready | Add public `GET /api/health`, verify full-monorepo `pnpm build`, and create production Dockerfiles and Compose orchestration for `api` and `web`. | [TASK-015-add-health-check-and-production-docker-packaging.md](./TASK-015-add-health-check-and-production-docker-packaging.md) |
+| TASK-016 | Add Full-Stack Browser E2E Test Suite (Playwright) | Ready | Add a Playwright browser E2E suite exercising `apps/web` + `apps/api` + PostgreSQL across Guest, Member, Librarian, i18n/RTL, and Dual-Theme flows. | [TASK-016-add-fullstack-playwright-e2e-suite.md](./TASK-016-add-fullstack-playwright-e2e-suite.md) |
+| TASK-017 | Add GitHub Actions CI Pipeline & Root Developer Documentation (`README.md`) | Ready | Add `.github/workflows/ci.yml` for automated lint/typecheck/test/build gates on Node 24 + PostgreSQL 17 and write a root `README.md` runbook. | [TASK-017-add-ci-pipeline-and-root-readme.md](./TASK-017-add-ci-pipeline-and-root-readme.md) |
 
 ## Adding a New Task
 
 1. Check the **Task Index** above for any similar task that was already planned or solved.
-2. Pick the next available ID (currently `TASK-015`).
+2. Pick the next available ID (currently `TASK-018`).
 3. Copy [`_template.md`](./_template.md) to `TASK-<NNN>-<short-kebab-title>.md` and fill out all sections in order (**Metadata**, **What**, **Why**, **How**, **Impacted Docs/Contracts**, **Open Questions**).
 4. Add a single row with a one-line description to the **Task Index** table above.

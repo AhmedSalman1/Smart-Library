@@ -85,6 +85,12 @@
 
 > **Fine Response Fields:** `{ id, loanId, lateDays, amountEgp, status, paidAt, paidByLibrarianId, createdAt, book: { id, title, author } }`. (`LibrarianFine` also includes `member: { id, fullName, email }`.)
 
+### 3.5 `health` Endpoint (System Readiness — `TASK-015`)
+
+| Method | Path | Access | Request (Query / Body) | Success / Degraded Response |
+| :--- | :--- | :--- | :--- | :--- |
+| `GET` | `/api/health` | Public | None | `200`: `{ status: "ok", db: "up" }` when PostgreSQL `SELECT 1` succeeds; `503 Service Unavailable`: `{ status: "degraded", db: "down" }` when PostgreSQL is unreachable |
+
 ---
 
 ## 4. Unified Error Codes Catalog
