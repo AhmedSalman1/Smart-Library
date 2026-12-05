@@ -7,6 +7,7 @@ import { HttpErrorFilter } from './common/errors/index.js';
 import { PrismaModule } from './common/prisma/index.js';
 import { createStandardSchemaValidationPipe } from './common/validation/index.js';
 import { AuthModule } from './modules/auth/auth.module.js';
+import { CatalogModule } from './modules/catalog/catalog.module.js';
 
 @Module({
   imports: [
@@ -27,6 +28,7 @@ import { AuthModule } from './modules/auth/auth.module.js';
     }),
     PrismaModule,
     AuthModule,
+    CatalogModule,
   ],
   providers: [
     {

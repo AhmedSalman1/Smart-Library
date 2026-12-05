@@ -3,7 +3,7 @@
 ## Metadata
 
 - **ID:** `TASK-006`
-- **Status:** Ready
+- **Status:** Done
 - **Area:** Backend
 - **Related PRDs:** P002
 - **Related TDRs:** T003, T004, T005, T007
@@ -28,12 +28,12 @@
   - Book borrowing, reservations, or waitlists (borrowing is handled in `TASK-008`; waitlists are out of scope per P002).
   - Frontend catalog UI and TanStack Query hooks (separate frontend task).
 - **Acceptance Criteria:**
-  - [ ] `GET /api/books` is publicly accessible without auth cookies, supports `q` (case-insensitive `title`/`author`), `category`, `availableOnly`, `page`, and `limit` (default `12`, max `50`), and returns `200` matching `PaginatedBooksResponseSchema`.
-  - [ ] `GET /api/books/categories` is publicly accessible and returns `200 { categories }` containing distinct sorted categories matching `CategoriesResponseSchema`.
-  - [ ] `GET /api/books/:id` is publicly accessible, returns `200 { book }` matching `BookDetailsResponseSchema`, returns `400 VALIDATION_ERROR` (`VALIDATION_UUID_INVALID`) for malformed UUIDs, and returns `404 BOOK_NOT_FOUND` for unknown UUIDs.
-  - [ ] `CatalogFacade` is exported from `CatalogModule`, accepts an optional Prisma transaction client, enforces `404 BOOK_NOT_FOUND` vs. `409 BOOK_OUT_OF_STOCK` on conditional atomic decrement, and atomically increments `availableCopies` on return.
-  - [ ] `catalog` depends only on `common` and `@mini-library/shared` (no imports from `auth`, `loans`, or `fines`).
-  - [ ] Lint, typecheck, and all Vitest unit + integration tests for `apps/api` pass.
+  - [x] `GET /api/books` is publicly accessible without auth cookies, supports `q` (case-insensitive `title`/`author`), `category`, `availableOnly`, `page`, and `limit` (default `12`, max `50`), and returns `200` matching `PaginatedBooksResponseSchema`.
+  - [x] `GET /api/books/categories` is publicly accessible and returns `200 { categories }` containing distinct sorted categories matching `CategoriesResponseSchema`.
+  - [x] `GET /api/books/:id` is publicly accessible, returns `200 { book }` matching `BookDetailsResponseSchema`, returns `400 VALIDATION_ERROR` (`VALIDATION_UUID_INVALID`) for malformed UUIDs, and returns `404 BOOK_NOT_FOUND` for unknown UUIDs.
+  - [x] `CatalogFacade` is exported from `CatalogModule`, accepts an optional Prisma transaction client, enforces `404 BOOK_NOT_FOUND` vs. `409 BOOK_OUT_OF_STOCK` on conditional atomic decrement, and atomically increments `availableCopies` on return.
+  - [x] `catalog` depends only on `common` and `@mini-library/shared` (no imports from `auth`, `loans`, or `fines`).
+  - [x] Lint, typecheck, and all Vitest unit + integration tests for `apps/api` pass.
 
 ## Why
 
