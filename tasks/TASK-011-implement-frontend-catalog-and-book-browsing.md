@@ -3,7 +3,7 @@
 ## Metadata
 
 - **ID:** `TASK-011`
-- **Status:** Ready
+- **Status:** Done
 - **Area:** Frontend
 - **Related PRDs:** P002
 - **Related TDRs:** T002, T005, T006, T007
@@ -40,14 +40,14 @@
   - Waitlists, reservations, reviews, or Librarian catalog CRUD (out of scope per P002).
   - Bilingual database columns for book titles/authors (catalog content remains single-field UTF-8 per T007).
 - **Acceptance Criteria:**
-  - [ ] Guests and authenticated users can browse `/` without logging in; initial load uses the Server Component shell (AQ4) and interactive filtering/pagination runs via TanStack Query.
-  - [ ] Searching by title or author (`q`), filtering by `category`, toggling `availableOnly`, and resetting filters all call `GET /api/books` with matching query parameters and reset to page `1` when filter criteria change.
-  - [ ] Category dropdown loads distinct sorted categories from `GET /api/books/categories`.
-  - [ ] Each `BookCard` shows title, author, category badge, and semantic availability badge (`success` when `availableCopies >= 1`, `destructive` when `0`) in `10px` flat cards with `1px` borders and zero drop shadows.
-  - [ ] Clicking **View Details** opens `BookDetailsDialog` backed by `GET /api/books/:id` showing ISBN (when present) and full copy availability.
-  - [ ] Loading skeletons, empty-search state (with Reset Filters action), and localized error states render cleanly in both English (LTR) and Arabic (RTL) and in both Dark and Light modes.
-  - [ ] `src/app/page.tsx` remains a thin Server Component shell importing strictly from `@/features/catalog`.
-  - [ ] Lint, typecheck, and Vitest unit tests for `apps/web` all pass.
+  - [x] Guests and authenticated users can browse `/` without logging in; initial load uses the Server Component shell (AQ4) and interactive filtering/pagination runs via TanStack Query.
+  - [x] Searching by title or author (`q`), filtering by `category`, toggling `availableOnly`, and resetting filters all call `GET /api/books` with matching query parameters and reset to page `1` when filter criteria change.
+  - [x] Category dropdown loads distinct sorted categories from `GET /api/books/categories`.
+  - [x] Each `BookCard` shows title, author, category badge, and semantic availability badge (`success` when `availableCopies >= 1`, `destructive` when `0`) in `10px` flat cards with `1px` borders and zero drop shadows.
+  - [x] Clicking **View Details** opens `BookDetailsDialog` backed by `GET /api/books/:id` showing ISBN (when present) and full copy availability.
+  - [x] Loading skeletons, empty-search state (with Reset Filters action), and localized error states render cleanly in both English (LTR) and Arabic (RTL) and in both Dark and Light modes.
+  - [x] `src/app/page.tsx` remains a thin Server Component shell importing strictly from `@/features/catalog`.
+  - [x] Lint, typecheck, and Vitest unit tests for `apps/web` all pass.
 
 ## Why
 
