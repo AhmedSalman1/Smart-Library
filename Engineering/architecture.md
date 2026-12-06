@@ -44,12 +44,13 @@ flowchart LR
 │   └── design-system/            # README.md, tokens.css, components.md, motion.md
 ├── apps/
 │   ├── api/                      # NestJS 12 standalone REST API (native ESM + Vitest + Prisma + Dockerfile)
-│   └── web/                      # Next.js 16 pure frontend client (TanStack Query + rewrites + Dockerfile)
+│   └── web/                      # Next.js 16 pure frontend client (TanStack Query + rewrites + Dockerfile + vercel.json)
 ├── packages/
 │   └── shared/                   # Zod v4 schemas, inferred TS types, domain constants
 ├── e2e/                          # Full-stack Playwright browser E2E suite (Chromium default)
 ├── docker-compose.yml            # Local PostgreSQL 17 dev container (T004)
 ├── docker-compose.prod.yml       # Production stack orchestration (postgres + api + web)
+├── render.yaml                   # Render Blueprint for apps/api Docker web service (Free tier)
 ├── pnpm-workspace.yaml           # Workspace definition (apps/*, packages/*)
 ├── package.json                  # Root scripts, Node 24 LTS engines, ESLint + Prettier
 ├── tsconfig.base.json            # Shared ESM TypeScript compiler baseline

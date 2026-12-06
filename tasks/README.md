@@ -37,10 +37,11 @@ This directory contains planned implementation tasks for the **Mini Library** sy
 | TASK-015 | Add API Health Check Endpoint & Production Docker Packaging | Done | Add public `GET /api/health`, verify full-monorepo `pnpm build`, and create production Dockerfiles and Compose orchestration for `api` and `web`. | [TASK-015-add-health-check-and-production-docker-packaging.md](./TASK-015-add-health-check-and-production-docker-packaging.md) |
 | TASK-016 | Add Full-Stack Browser E2E Test Suite (Playwright) | Done | Add a Playwright browser E2E suite exercising `apps/web` + `apps/api` + PostgreSQL across Guest, Member, Librarian, i18n/RTL, and Dual-Theme flows. | [TASK-016-add-fullstack-playwright-e2e-suite.md](./TASK-016-add-fullstack-playwright-e2e-suite.md) |
 | TASK-017 | Add GitHub Actions CI Pipeline & Root Developer Documentation (`README.md`) | Done | Add `.github/workflows/ci.yml` for automated lint/typecheck/test/build gates on Node 24 + PostgreSQL 17 and write a root `README.md` runbook. | [TASK-017-add-ci-pipeline-and-root-readme.md](./TASK-017-add-ci-pipeline-and-root-readme.md) |
+| TASK-018 | Configure Cloud Deployment (Vercel + Render Free + Neon PostgreSQL 17) | Ready | Add `render.yaml`, `apps/web/vercel.json`, proxy/port hardening, and a Vercel + Render + Neon cloud deployment runbook in `README.md`. | [TASK-018-configure-cloud-deployment-vercel-render-neon.md](./TASK-018-configure-cloud-deployment-vercel-render-neon.md) |
 
 ## Adding a New Task
 
 1. Check the **Task Index** above for any similar task that was already planned or solved.
-2. Pick the next available ID (currently `TASK-018`).
+2. Pick the next available ID (currently `TASK-019`).
 3. Copy [`_template.md`](./_template.md) to `TASK-<NNN>-<short-kebab-title>.md` and fill out all sections in order (**Metadata**, **What**, **Why**, **How**, **Impacted Docs/Contracts**, **Open Questions**).
 4. Add a single row with a one-line description to the **Task Index** table above.
