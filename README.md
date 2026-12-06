@@ -26,12 +26,13 @@ It supports Guest catalog browsing, Member registration/login, instant book borr
 ├── .github/workflows/ci.yml    # GitHub Actions CI (Node 24 + pnpm + Postgres 17; manual Playwright E2E)
 ├── apps/
 │   ├── api/                    # NestJS 12 REST API (Prisma 7, Vitest, Dockerfile)
-│   └── web/                    # Next.js 16 frontend (TanStack Query, next-intl, Tailwind v4, Dockerfile)
+│   └── web/                    # Next.js 16 frontend (TanStack Query, next-intl, Tailwind v4, Dockerfile, vercel.json)
 ├── packages/
 │   └── shared/                 # Pre-compiled ESM Zod v4 schemas, types, constants & error codes
 ├── e2e/                        # Full-stack Playwright browser E2E tests (Chromium default)
 ├── docker-compose.yml          # Local PostgreSQL 17 dev & test databases
-└── docker-compose.prod.yml     # Production stack (postgres + api + web)
+├── docker-compose.prod.yml     # Production stack (postgres + api + web)
+└── render.yaml                 # Render Blueprint for apps/api Docker web service (Free tier)
 ```
 
 ---
@@ -213,6 +214,79 @@ Verify the stack is healthy:
 
 - **API Health:** `http://localhost:3001/api/health`
 - **Web App:** `http://localhost:3000`
+
+---
+
+## Cloud Deployment (Vercel + Render Free + Neon PostgreSQL 17)
+
+Deploy the full stack to public HTTPS URLs at **$0/month** with platform-native GitHub auto-deploy on push to `main`:
+
+- **Database:** **Neon Free** (PostgreSQL 17)
+- **Backend (`apps/api`):** **Render Free** Docker Web Service via [`render.yaml`](./render.yaml)
+- **Frontend (`apps/web`):** **Vercel** Next.js hosting via [`apps/web/vercel.json`](./apps/web/vercel.json) (proxies `/api/*` → `API_BASE_URL` so `HttpOnly` JWT cookies remain first-party over HTTPS)
+
+### 1. Provision Neon (PostgreSQL 17) & Run One-Time Migration/Seed
+
+1. Create a free **PostgreSQL 17** project in [Neon](https://neon.tech) and copy its **direct** connection string (including `?sslmode=require`).
+2. Because Render Free does not include `preDeployCommand` or interactive shell access, run Prisma migrations and the idempotent seed **once** from your local terminal against Neon's direct connection string (using custom production Librarian credentials):
+
+```bash
+# Bash / zsh
+DATABASE_URL="<neon-direct-url>" \
+  pnpm --filter @mini-library/api prisma:migrate:deploy
+
+DATABASE_URL="<neon-direct-url>" \
+  SEED_LIBRARIAN_FULL_NAME="Library Admin" \
+  SEED_LIBRARIAN_EMAIL="<your-librarian-email>" \
+  SEED_LIBRARIAN_PASSWORD="<strong-librarian-password>" \
+  pnpm --filter @mini-library/api prisma:seed
+```
+
+```powershell
+# PowerShell
+$env:DATABASE_URL="<neon-direct-url>"
+pnpm --filter @mini-library/api prisma:migrate:deploy
+
+$env:SEED_LIBRARIAN_FULL_NAME="Library Admin"
+$env:SEED_LIBRARIAN_EMAIL="<your-librarian-email>"
+$env:SEED_LIBRARIAN_PASSWORD="<strong-librarian-password>"
+pnpm --filter @mini-library/api prisma:seed
+
+Remove-Item Env:DATABASE_URL, Env:SEED_LIBRARIAN_FULL_NAME, Env:SEED_LIBRARIAN_EMAIL, Env:SEED_LIBRARIAN_PASSWORD
+```
+
+### 2. Deploy `apps/api` on Render Free (Blueprint)
+
+1. In [Render](https://render.com), choose **New → Blueprint** and connect this GitHub repository. Render reads [`render.yaml`](./render.yaml) (`plan: free`, `branch: main`, `autoDeploy: true`, `dockerfilePath: ./apps/api/Dockerfile`, `dockerContext: .`, `healthCheckPath: /api/health`).
+2. Supply the prompted environment variables:
+   - `DATABASE_URL` — your Neon PostgreSQL 17 connection string (`?sslmode=require`)
+   - `CORS_ORIGIN` — temporary placeholder (e.g., `https://placeholder.vercel.app`); you will update this to your real Vercel HTTPS origin in Step 3
+   - `NODE_ENV=production`, `COOKIE_SECURE=true`, and a generated `JWT_SECRET` are preconfigured by `render.yaml`, and Render injects `PORT` automatically.
+3. Wait for the initial deploy to finish and verify the health endpoint returns `{"status":"ok","db":"up"}`:
+
+```bash
+curl https://<your-api-service>.onrender.com/api/health
+```
+
+> **Free-tier cold start note:** Render Free spins down web services after ~15 minutes of inactivity. The first request after an idle period can take ~30–50 seconds while the container wakes up.
+
+### 3. Deploy `apps/web` on Vercel & Cross-Wire `CORS_ORIGIN`
+
+1. In [Vercel](https://vercel.com), click **Add New → Project** and import this GitHub repository (auto-deploys on push to `main`).
+2. Configure the project settings:
+   - **Root Directory:** `apps/web` (Vercel automatically picks up [`apps/web/vercel.json`](./apps/web/vercel.json), which pre-builds `@mini-library/shared` before `@mini-library/web`)
+   - **Node.js Version:** `24.x`
+   - **Environment Variable:** `API_BASE_URL=https://<your-api-service>.onrender.com` (no trailing slash)
+3. Deploy `main` and copy the resulting Vercel HTTPS URL (`https://<your-app>.vercel.app`).
+4. Return to your `mini-library-api` service on **Render → Environment**, update `CORS_ORIGIN` to `https://<your-app>.vercel.app` (exact origin, no trailing slash), and save so Render restarts with the final origin.
+
+### 4. Post-Deploy Verification Checklist
+
+- [ ] **API Health:** `GET https://<your-api-service>.onrender.com/api/health` and `GET https://<your-app>.vercel.app/api/health` both return HTTP `200` with `{"status":"ok","db":"up"}`.
+- [ ] **Public Catalog:** Visiting `https://<your-app>.vercel.app/` loads the seeded book catalog, search, filters, and book details dialog.
+- [ ] **Member Auth & Cookie:** Registering or logging in as a Member succeeds and sets the `ml_access_token` (`HttpOnly`, `Secure`, `SameSite=Lax`) cookie on the Vercel HTTPS domain.
+- [ ] **Member Borrowing:** Borrowing an available book decrements available copies and appears under `/my-loans`.
+- [ ] **Librarian Workspace:** Logging in with the seeded production Librarian account allows returning the loan on `/librarian/loans` and viewing/settling fines on `/librarian/fines`.
 
 ---
 

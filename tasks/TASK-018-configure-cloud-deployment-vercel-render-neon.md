@@ -3,7 +3,7 @@
 ## Metadata
 
 - **ID:** `TASK-018`
-- **Status:** Ready
+- **Status:** Done
 - **Area:** Infra
 - **Related PRDs:** P001, P002, P003, P004, P005
 - **Related TDRs:** T001, T002, T003, T004
@@ -27,12 +27,12 @@
   - GitHub Actions CD deploy workflows (explicitly opted for platform-native GitHub auto-deploy on push to `main`).
   - Paid hosting tiers, custom domain DNS provisioning, or database migration changes.
 - **Acceptance Criteria:**
-  - [ ] `render.yaml` exists at repository root, targets `apps/api/Dockerfile` with `dockerContext: .`, `plan: free`, `branch: main`, `autoDeploy: true`, `healthCheckPath: /api/health`, and declares all required runtime env vars without hardcoding secrets.
-  - [ ] `apps/web/vercel.json` exists and configures Vercel to build `@mini-library/shared` before `@mini-library/web` in the `pnpm` monorepo.
-  - [ ] `apps/web/next.config.ts` preserves `output: 'standalone'` for non-Vercel builds (Docker/local) and omits it when `process.env.VERCEL` is set, while keeping the `/api/:path*` rewrite to `API_BASE_URL`.
-  - [ ] `apps/api` explicitly listens on `0.0.0.0` and enables Express `trust proxy` (`1`) in `configureApp`, with existing unit and integration tests passing.
-  - [ ] `README.md` includes a clear, accurate **Cloud Deployment (Neon + Render + Vercel)** section covering Neon setup, one-time migration/seed, Render Blueprint deploy, Vercel setup, environment variable cross-wiring, and post-deploy smoke checks.
-  - [ ] `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build` all pass cleanly.
+  - [x] `render.yaml` exists at repository root, targets `apps/api/Dockerfile` with `dockerContext: .`, `plan: free`, `branch: main`, `autoDeploy: true`, `healthCheckPath: /api/health`, and declares all required runtime env vars without hardcoding secrets.
+  - [x] `apps/web/vercel.json` exists and configures Vercel to build `@mini-library/shared` before `@mini-library/web` in the `pnpm` monorepo.
+  - [x] `apps/web/next.config.ts` preserves `output: 'standalone'` for non-Vercel builds (Docker/local) and omits it when `process.env.VERCEL` is set, while keeping the `/api/:path*` rewrite to `API_BASE_URL`.
+  - [x] `apps/api` explicitly listens on `0.0.0.0` and enables Express `trust proxy` (`1`) in `configureApp`, with existing unit and integration tests passing.
+  - [x] `README.md` includes a clear, accurate **Cloud Deployment (Neon + Render + Vercel)** section covering Neon setup, one-time migration/seed, Render Blueprint deploy, Vercel setup, environment variable cross-wiring, and post-deploy smoke checks.
+  - [x] `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build` all pass cleanly.
 
 ## Why
 

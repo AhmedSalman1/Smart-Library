@@ -21,7 +21,7 @@ async function bootstrap(): Promise<void> {
   configureApp(app);
 
   const config = app.get(AppConfigService);
-  await app.listen(config.port);
+  await app.listen(config.port, '0.0.0.0');
 
   const logger = new Logger('Bootstrap');
   logger.log(`Mini Library API listening on port ${config.port} (/api)`);
