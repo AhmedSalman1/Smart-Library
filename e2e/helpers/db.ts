@@ -48,7 +48,7 @@ export async function closeDbPool(): Promise<void> {
   }
 }
 
-function runPnpmInApi(args: string[]): void {
+function runPnpmInApi(args: string[], extraEnv?: Record<string, string>): void {
   const command = process.platform === 'win32' ? 'cmd.exe' : 'pnpm';
   const commandArgs =
     process.platform === 'win32'
@@ -59,6 +59,7 @@ function runPnpmInApi(args: string[]): void {
     cwd: repoRoot,
     env: {
       ...process.env,
+      ...extraEnv,
       DATABASE_URL: getTestDatabaseUrl(),
     },
     stdio: 'pipe',
@@ -81,7 +82,7 @@ export async function resetAndSeedDatabase(): Promise<void> {
   ensureTestDatabaseMigrated();
   const pool = getPool();
   await pool.query('TRUNCATE TABLE "fines", "loans", "books", "users" RESTART IDENTITY CASCADE');
-  runPnpmInApi(['exec', 'tsx', 'prisma/seed.ts']);
+  runPnpmInApi(['exec', 'tsx', 'prisma/seed.ts'], { SEED_BOOK_COUNT: '12' });
 }
 
 /**

@@ -23,6 +23,9 @@ apps/api/prisma/generated/
 .env.*.local
 !.env.example
 
+# Local Docker overrides
+docker-compose.*.local.yml
+
 # Test & coverage
 coverage/
 test-results/
