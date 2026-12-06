@@ -3,7 +3,7 @@
 ## Metadata
 
 - **ID:** `TASK-017`
-- **Status:** Ready
+- **Status:** Done
 - **Area:** Infra
 - **Related PRDs:** P001, P002, P003, P004, P005
 - **Related TDRs:** T001, T002, T003, T004, T005, T006, T007
@@ -33,9 +33,9 @@
   - Automated CD / cloud deployment pipelines or release tagging.
   - Branch protection rule configuration in GitHub repository settings (manual repo admin setting).
 - **Acceptance Criteria:**
-  - [ ] `.github/workflows/ci.yml` triggers on `push` and `pull_request` to `main` only (plus `workflow_dispatch`), runs the fast CI job with Node 24 LTS + `pnpm` + PostgreSQL 17, and runs the Playwright E2E job strictly on `workflow_dispatch`.
-  - [ ] Root `README.md` accurately documents every setup step, environment variable, seeded Librarian account, local/production Docker command, and workspace script verified against actual repo files.
-  - [ ] All local quality gates (`pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`) pass.
+  - [x] `.github/workflows/ci.yml` triggers on `push` and `pull_request` to `main` only (plus `workflow_dispatch`), runs the fast CI job with Node 24 LTS + `pnpm` + PostgreSQL 17, and runs the Playwright E2E job strictly on `workflow_dispatch`.
+  - [x] Root `README.md` accurately documents every setup step, environment variable, seeded Librarian account, local/production Docker command, and workspace script verified against actual repo files.
+  - [x] All local quality gates (`pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`) pass.
 
 ## Why
 
