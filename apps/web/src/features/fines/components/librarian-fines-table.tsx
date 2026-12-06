@@ -193,10 +193,7 @@ export function LibrarianFinesTable({
               const isPaid = fine.status === 'PAID';
 
               return (
-                <tr
-                  key={fine.id}
-                  className="transition-colors duration-150 hover:bg-surface-hover"
-                >
+                <tr key={fine.id} className="transition-colors duration-150 hover:bg-surface-hover">
                   <td className="px-4 py-4 align-top">
                     <p className="font-medium text-heading">{fine.member.fullName}</p>
                     <p className="mt-0.5 text-xs text-muted">{fine.member.email}</p>

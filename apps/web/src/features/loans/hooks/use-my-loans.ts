@@ -10,10 +10,7 @@ export interface UseMyLoansOptions {
   enabled?: boolean;
 }
 
-export function useMyLoans(
-  filters: MemberLoansListFilters = {},
-  options: UseMyLoansOptions = {},
-) {
+export function useMyLoans(filters: MemberLoansListFilters = {}, options: UseMyLoansOptions = {}) {
   const normalized = normalizeMemberLoansFilters(filters);
 
   return useQuery({

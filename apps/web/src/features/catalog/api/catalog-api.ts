@@ -37,9 +37,7 @@ export function buildBooksQueryString(query: CatalogListFilters = {}): string {
   return params.toString();
 }
 
-export async function listBooks(
-  query: CatalogListFilters = {},
-): Promise<PaginatedBooksResponse> {
+export async function listBooks(query: CatalogListFilters = {}): Promise<PaginatedBooksResponse> {
   const qs = buildBooksQueryString(query);
   const url = qs ? `/api/books?${qs}` : '/api/books';
   return apiFetch<PaginatedBooksResponse>(url, { method: 'GET' });

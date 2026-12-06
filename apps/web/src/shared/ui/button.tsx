@@ -14,8 +14,7 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         primary: 'bg-primary text-primary-foreground hover:opacity-90',
-        secondary:
-          'border border-border-input bg-surface text-heading hover:bg-surface-hover',
+        secondary: 'border border-border-input bg-surface text-heading hover:bg-surface-hover',
         ghost: 'bg-transparent text-body hover:bg-surface-hover',
         accent: 'bg-gradient-signature text-heading dark:text-canvas hover:opacity-90',
         destructive:
@@ -36,8 +35,7 @@ export const buttonVariants = cva(
 );
 
 export interface ButtonProps
-  extends ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
+  extends ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
   asChild?: boolean;
   ref?: Ref<HTMLButtonElement>;
 }

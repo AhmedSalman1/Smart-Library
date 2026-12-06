@@ -98,9 +98,7 @@ export function BookList({
         <div className="flex h-12 w-12 items-center justify-center rounded-[50px] border border-border-card bg-canvas text-muted">
           <BookOpen className="h-5 w-5" aria-hidden="true" />
         </div>
-        <h2 className="mt-4 font-heading text-lg font-semibold text-heading">
-          {t('emptyState')}
-        </h2>
+        <h2 className="mt-4 font-heading text-lg font-semibold text-heading">{t('emptyState')}</h2>
         <p className="mt-1.5 max-w-md text-sm text-muted">
           {hasActiveFilters ? t('emptyStateFilteredHint') : t('emptyStateCatalogHint')}
         </p>

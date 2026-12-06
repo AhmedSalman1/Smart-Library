@@ -131,12 +131,7 @@ export function ConfirmReturnDialog({
 
         <DialogFooter>
           <DialogClose asChild>
-            <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              disabled={returnMutation.isPending}
-            >
+            <Button type="button" variant="secondary" size="sm" disabled={returnMutation.isPending}>
               {tCommon('cancel')}
             </Button>
           </DialogClose>

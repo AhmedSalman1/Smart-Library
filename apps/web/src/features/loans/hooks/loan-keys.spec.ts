@@ -1,11 +1,7 @@
 import { LIST_DEFAULT_PAGE_LIMIT } from '@mini-library/shared/common';
 import { describe, expect, it } from 'vitest';
 
-import {
-  loanKeys,
-  normalizeLibrarianLoansFilters,
-  normalizeMemberLoansFilters,
-} from './loan-keys';
+import { loanKeys, normalizeLibrarianLoansFilters, normalizeMemberLoansFilters } from './loan-keys';
 
 describe('loan-keys', () => {
   it('normalizes default member loan filters', () => {

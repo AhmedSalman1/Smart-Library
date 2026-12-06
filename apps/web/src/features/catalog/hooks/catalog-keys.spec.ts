@@ -1,11 +1,7 @@
 import { CATALOG_DEFAULT_PAGE_LIMIT } from '@mini-library/shared/common';
 import { describe, expect, it } from 'vitest';
 
-import {
-  catalogKeys,
-  isDefaultCatalogFilters,
-  normalizeCatalogFilters,
-} from './catalog-keys';
+import { catalogKeys, isDefaultCatalogFilters, normalizeCatalogFilters } from './catalog-keys';
 
 describe('catalogKeys', () => {
   it('exposes stable root, lists, categories, and detail keys', () => {
@@ -26,11 +22,7 @@ describe('catalogKeys', () => {
     });
 
     expect(emptyKey).toEqual(blankKey);
-    expect(emptyKey).toEqual([
-      'catalog',
-      'list',
-      { page: 1, limit: CATALOG_DEFAULT_PAGE_LIMIT },
-    ]);
+    expect(emptyKey).toEqual(['catalog', 'list', { page: 1, limit: CATALOG_DEFAULT_PAGE_LIMIT }]);
   });
 
   it('produces distinct keys for active filters and pagination', () => {

@@ -23,8 +23,7 @@ export function toTranslationValues(
 }
 
 export type ValidationResult<T> =
-  | { success: true; data: T }
-  | { success: false; fieldErrors: Record<string, string> };
+  { success: true; data: T } | { success: false; fieldErrors: Record<string, string> };
 
 export function validateLoginInput(
   input: LoginInput,

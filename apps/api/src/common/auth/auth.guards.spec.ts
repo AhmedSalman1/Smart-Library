@@ -14,7 +14,7 @@ const TEST_JWT_SECRET = 'test-jwt-secret-key-with-at-least-32-chars';
 
 function createHttpContext(request: Partial<AuthenticatedRequest>): ExecutionContext {
   return {
-    getHandler: () => (() => undefined),
+    getHandler: () => () => undefined,
     getClass: () => class DummyController {},
     switchToHttp: () => ({
       getRequest: () => request,

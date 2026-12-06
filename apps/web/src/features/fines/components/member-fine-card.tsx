@@ -18,27 +18,20 @@ export function MemberFineCard({ fine }: MemberFineCardProps) {
   const isUnpaid = fine.status === 'UNPAID';
 
   return (
-    <Card
-      variant="content"
-      className={isUnpaid ? 'border-destructive-border' : undefined}
-    >
+    <Card variant="content" className={isUnpaid ? 'border-destructive-border' : undefined}>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant={isUnpaid ? 'destructive' : 'success'}>
               {isUnpaid ? t('unpaid') : t('paid')}
             </Badge>
-            <Badge variant="neutral">
-              {t('lateDaysBadge', { days: fine.lateDays })}
-            </Badge>
+            <Badge variant="neutral">{t('lateDaysBadge', { days: fine.lateDays })}</Badge>
           </div>
 
           <h3 className="mt-3 font-heading text-lg font-semibold leading-snug text-heading">
             {fine.book.title}
           </h3>
-          <p className="mt-1 text-sm text-muted">
-            {t('byAuthor', { author: fine.book.author })}
-          </p>
+          <p className="mt-1 text-sm text-muted">{t('byAuthor', { author: fine.book.author })}</p>
         </div>
 
         <div className="flex shrink-0 flex-col items-start gap-1 sm:items-end">
@@ -74,28 +67,18 @@ export function MemberFineCard({ fine }: MemberFineCardProps) {
 
         {fine.paidAt ? (
           <div className="flex items-start gap-2.5">
-            <CalendarCheck2
-              className="mt-0.5 h-4 w-4 shrink-0 text-success"
-              aria-hidden="true"
-            />
+            <CalendarCheck2 className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden="true" />
             <div className="min-w-0">
               <dt className="text-xs text-muted">{t('paidAtLabel')}</dt>
-              <dd className="mt-0.5 font-medium text-heading">
-                {formatDateTime(fine.paidAt)}
-              </dd>
+              <dd className="mt-0.5 font-medium text-heading">{formatDateTime(fine.paidAt)}</dd>
             </div>
           </div>
         ) : (
           <div className="flex items-start gap-2.5">
-            <Receipt
-              className="mt-0.5 h-4 w-4 shrink-0 text-destructive"
-              aria-hidden="true"
-            />
+            <Receipt className="mt-0.5 h-4 w-4 shrink-0 text-destructive" aria-hidden="true" />
             <div className="min-w-0">
               <dt className="text-xs text-muted">{t('settlementLabel')}</dt>
-              <dd className="mt-0.5 font-medium text-destructive">
-                {t('settlementPendingDesk')}
-              </dd>
+              <dd className="mt-0.5 font-medium text-destructive">{t('settlementPendingDesk')}</dd>
             </div>
           </div>
         )}

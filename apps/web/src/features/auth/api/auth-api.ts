@@ -1,4 +1,9 @@
-import type { LoginInput, RegisterMemberInput, User, UserResponse } from '@mini-library/shared/auth';
+import type {
+  LoginInput,
+  RegisterMemberInput,
+  User,
+  UserResponse,
+} from '@mini-library/shared/auth';
 
 import { ApiError, apiFetch } from '@/shared/api';
 

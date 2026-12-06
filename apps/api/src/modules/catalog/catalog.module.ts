@@ -7,12 +7,7 @@ import { ListCategoriesUseCase } from './slices/list-categories/list-categories.
 
 @Module({
   controllers: [CatalogController],
-  providers: [
-    CatalogFacade,
-    ListBooksUseCase,
-    ListCategoriesUseCase,
-    GetBookDetailsUseCase,
-  ],
+  providers: [CatalogFacade, ListBooksUseCase, ListCategoriesUseCase, GetBookDetailsUseCase],
   exports: [CatalogFacade],
 })
 export class CatalogModule {}

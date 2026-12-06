@@ -88,9 +88,7 @@ export function MyFinesView() {
           </div>
 
           {meta && !finesQuery.isError && (
-            <p className="text-sm text-muted">
-              {t('resultsCount', { count: meta.totalItems })}
-            </p>
+            <p className="text-sm text-muted">{t('resultsCount', { count: meta.totalItems })}</p>
           )}
         </div>
 

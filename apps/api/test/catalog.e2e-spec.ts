@@ -178,10 +178,7 @@ describe('Catalog module HTTP & Facade integration (PostgreSQL)', () => {
       totalItems: 4,
       totalPages: 2,
     });
-    expect(pagedBody.items.map((book) => book.title)).toEqual([
-      'Dune',
-      'The Pragmatic Programmer',
-    ]);
+    expect(pagedBody.items.map((book) => book.title)).toEqual(['Dune', 'The Pragmatic Programmer']);
   });
 
   it('supports case-insensitive search across title and author, exact category, and availableOnly filters', async () => {

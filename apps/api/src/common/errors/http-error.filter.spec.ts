@@ -32,10 +32,7 @@ describe('HttpErrorFilter', () => {
     const filter = new HttpErrorFilter();
     const { host, status, json } = createMockHost();
 
-    filter.catch(
-      new DomainException('LOAN_LIMIT_REACHED', HttpStatus.CONFLICT, { max: 3 }),
-      host,
-    );
+    filter.catch(new DomainException('LOAN_LIMIT_REACHED', HttpStatus.CONFLICT, { max: 3 }), host);
 
     expect(status).toHaveBeenCalledWith(HttpStatus.CONFLICT);
     const body = json.mock.calls[0]?.[0];

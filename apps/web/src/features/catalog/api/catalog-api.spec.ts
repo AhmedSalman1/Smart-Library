@@ -5,12 +5,7 @@ import type {
 } from '@mini-library/shared/catalog';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import {
-  buildBooksQueryString,
-  getBook,
-  listBooks,
-  listCategories,
-} from './catalog-api';
+import { buildBooksQueryString, getBook, listBooks, listCategories } from './catalog-api';
 
 const sampleBooksResponse: PaginatedBooksResponse = {
   items: [

@@ -50,10 +50,7 @@ export class AuthController {
 
   @Post('logout')
   @HttpCode(HttpStatus.NO_CONTENT)
-  logout(
-    @CurrentUser() user: AuthenticatedUser,
-    @Res({ passthrough: true }) res: Response,
-  ): void {
+  logout(@CurrentUser() user: AuthenticatedUser, @Res({ passthrough: true }) res: Response): void {
     this.logoutUseCase.execute(user, res);
   }
 

@@ -1,8 +1,4 @@
-export type {
-  AuthenticatedRequest,
-  AuthenticatedUser,
-  JwtAccessPayload,
-} from './auth.types.js';
+export type { AuthenticatedRequest, AuthenticatedUser, JwtAccessPayload } from './auth.types.js';
 export { CurrentUser } from './current-user.decorator.js';
 export { JwtAuthGuard } from './jwt-auth.guard.js';
 export { IS_PUBLIC_KEY, Public } from './public.decorator.js';

@@ -69,7 +69,9 @@ export function BookDetailsDialog({
           <div>
             <DialogHeader>
               <DialogTitle>{t('detailsErrorTitle')}</DialogTitle>
-              <DialogDescription>{resolvedError?.message ?? tErrors('BOOK_NOT_FOUND')}</DialogDescription>
+              <DialogDescription>
+                {resolvedError?.message ?? tErrors('BOOK_NOT_FOUND')}
+              </DialogDescription>
             </DialogHeader>
             <div
               role="alert"

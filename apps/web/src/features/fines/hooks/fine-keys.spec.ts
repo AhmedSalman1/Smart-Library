@@ -1,11 +1,7 @@
 import { LIST_DEFAULT_PAGE_LIMIT } from '@mini-library/shared/common';
 import { describe, expect, it } from 'vitest';
 
-import {
-  fineKeys,
-  normalizeLibrarianFinesFilters,
-  normalizeMemberFinesFilters,
-} from './fine-keys';
+import { fineKeys, normalizeLibrarianFinesFilters, normalizeMemberFinesFilters } from './fine-keys';
 
 describe('fine-keys', () => {
   it('normalizes default member fine filters', () => {

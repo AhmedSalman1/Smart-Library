@@ -23,9 +23,7 @@ export class ListCategoriesUseCase {
     });
 
     return {
-      categories: rows
-        .map((row) => row.category)
-        .filter((category) => category.trim().length > 0),
+      categories: rows.map((row) => row.category).filter((category) => category.trim().length > 0),
     };
   }
 }

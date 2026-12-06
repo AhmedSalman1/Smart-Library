@@ -10,8 +10,9 @@ export const Select = SelectPrimitive.Root;
 export const SelectGroup = SelectPrimitive.Group;
 export const SelectValue = SelectPrimitive.Value;
 
-export interface SelectTriggerProps
-  extends ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger> {
+export interface SelectTriggerProps extends ComponentPropsWithoutRef<
+  typeof SelectPrimitive.Trigger
+> {
   ref?: Ref<HTMLButtonElement>;
 }
 
@@ -33,8 +34,9 @@ export function SelectTrigger({ className, children, ref, ...props }: SelectTrig
   );
 }
 
-export interface SelectScrollButtonProps
-  extends ComponentPropsWithoutRef<typeof SelectPrimitive.ScrollUpButton> {
+export interface SelectScrollButtonProps extends ComponentPropsWithoutRef<
+  typeof SelectPrimitive.ScrollUpButton
+> {
   ref?: Ref<HTMLDivElement>;
 }
 
@@ -62,8 +64,9 @@ export function SelectScrollDownButton({ className, ref, ...props }: SelectScrol
   );
 }
 
-export interface SelectContentProps
-  extends ComponentPropsWithoutRef<typeof SelectPrimitive.Content> {
+export interface SelectContentProps extends ComponentPropsWithoutRef<
+  typeof SelectPrimitive.Content
+> {
   ref?: Ref<HTMLDivElement>;
 }
 
@@ -132,8 +135,9 @@ export function SelectItem({ className, children, ref, ...props }: SelectItemPro
   );
 }
 
-export interface SelectSeparatorProps
-  extends ComponentPropsWithoutRef<typeof SelectPrimitive.Separator> {
+export interface SelectSeparatorProps extends ComponentPropsWithoutRef<
+  typeof SelectPrimitive.Separator
+> {
   ref?: Ref<HTMLDivElement>;
 }
 

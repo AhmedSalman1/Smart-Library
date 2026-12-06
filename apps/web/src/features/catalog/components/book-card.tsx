@@ -41,18 +41,11 @@ export function BookCard({ book, onViewDetails, isGuest = false, action }: BookC
           {book.title}
         </h2>
 
-        <p className="mt-1.5 text-sm text-muted">
-          {t('byAuthor', { author: book.author })}
-        </p>
+        <p className="mt-1.5 text-sm text-muted">{t('byAuthor', { author: book.author })}</p>
       </div>
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-2.5 border-t border-border-card pt-4">
-        <Button
-          type="button"
-          variant="secondary"
-          size="sm"
-          onClick={() => onViewDetails(book.id)}
-        >
+        <Button type="button" variant="secondary" size="sm" onClick={() => onViewDetails(book.id)}>
           <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{tCommon('viewDetails')}</span>
         </Button>

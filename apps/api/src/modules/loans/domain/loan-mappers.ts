@@ -50,10 +50,7 @@ export function toMemberLoanResponse(
   record: MemberLoanRecord,
   nowUtc: Date = new Date(),
 ): MemberLoanResponse {
-  const overdue = evaluateLoanOverdueStatus(
-    { status: record.status, dueAt: record.dueAt },
-    nowUtc,
-  );
+  const overdue = evaluateLoanOverdueStatus({ status: record.status, dueAt: record.dueAt }, nowUtc);
 
   return {
     id: record.id,

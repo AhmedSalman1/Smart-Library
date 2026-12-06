@@ -57,16 +57,8 @@ export function calculateLateDays(dueAtUtc: Date, referenceUtc: Date = new Date(
   const dueCairo = toCairoDate(dueAtUtc);
   const refCairo = toCairoDate(referenceUtc);
 
-  const dueCalendarUtc = Date.UTC(
-    dueCairo.getFullYear(),
-    dueCairo.getMonth(),
-    dueCairo.getDate(),
-  );
-  const refCalendarUtc = Date.UTC(
-    refCairo.getFullYear(),
-    refCairo.getMonth(),
-    refCairo.getDate(),
-  );
+  const dueCalendarUtc = Date.UTC(dueCairo.getFullYear(), dueCairo.getMonth(), dueCairo.getDate());
+  const refCalendarUtc = Date.UTC(refCairo.getFullYear(), refCairo.getMonth(), refCairo.getDate());
 
   const calendarDays = Math.round((refCalendarUtc - dueCalendarUtc) / MS_PER_DAY);
   return Math.max(1, calendarDays);

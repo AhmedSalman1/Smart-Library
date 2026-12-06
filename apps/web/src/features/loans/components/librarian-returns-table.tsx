@@ -193,10 +193,7 @@ export function LibrarianReturnsTable({
               const isOverdue = !isReturned && loan.isOverdue;
 
               return (
-                <tr
-                  key={loan.id}
-                  className="transition-colors duration-150 hover:bg-surface-hover"
-                >
+                <tr key={loan.id} className="transition-colors duration-150 hover:bg-surface-hover">
                   <td className="px-4 py-4 align-top">
                     <p className="font-heading font-semibold text-heading">{loan.book.title}</p>
                     <p className="mt-0.5 text-xs text-muted">

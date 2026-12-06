@@ -106,9 +106,7 @@ test.describe('Librarian returns, overdue fine creation, borrowing block, and fi
 
     await page.getByRole('link', { name: 'My Fines' }).click();
     await expect(page).toHaveURL(/\/my-fines$/);
-    await expect(
-      page.getByText('Borrowing is currently blocked by unpaid fines'),
-    ).toBeVisible();
+    await expect(page.getByText('Borrowing is currently blocked by unpaid fines')).toBeVisible();
     await expect(page.getByText('Clean Architecture')).toBeVisible();
 
     await page.getByRole('link', { name: 'Catalog', exact: true }).click();
@@ -117,9 +115,9 @@ test.describe('Librarian returns, overdue fine creation, borrowing block, and fi
     await page.getByRole('button', { name: 'Borrow Palace Walk' }).click();
     const blockedDialog = page.getByRole('dialog');
     await blockedDialog.getByRole('button', { name: 'Confirm Borrow' }).click();
-    await expect(
-      blockedDialog.getByRole('alert'),
-    ).toContainText('You cannot borrow new books while you have unpaid fines.');
+    await expect(blockedDialog.getByRole('alert')).toContainText(
+      'You cannot borrow new books while you have unpaid fines.',
+    );
     await blockedDialog.getByRole('button', { name: 'Cancel' }).click();
 
     await signOut(page);

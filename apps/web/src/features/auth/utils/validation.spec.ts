@@ -49,10 +49,7 @@ describe('auth form validation helpers', () => {
   });
 
   it('maps invalid registration input including minimum password length with params', () => {
-    const result = validateRegisterInput(
-      { fullName: 'A', email: 'bad', password: 'short' },
-      mockT,
-    );
+    const result = validateRegisterInput({ fullName: 'A', email: 'bad', password: 'short' }, mockT);
 
     expect(result).toEqual({
       success: false,

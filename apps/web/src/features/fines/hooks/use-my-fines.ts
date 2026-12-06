@@ -10,10 +10,7 @@ export interface UseMyFinesOptions {
   enabled?: boolean;
 }
 
-export function useMyFines(
-  filters: MemberFinesListFilters = {},
-  options: UseMyFinesOptions = {},
-) {
+export function useMyFines(filters: MemberFinesListFilters = {}, options: UseMyFinesOptions = {}) {
   const normalized = normalizeMemberFinesFilters(filters);
 
   return useQuery({

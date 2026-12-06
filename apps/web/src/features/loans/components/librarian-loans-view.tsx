@@ -71,8 +71,7 @@ export function LibrarianLoansView() {
     limit: LIST_DEFAULT_PAGE_LIMIT,
   });
 
-  const hasActiveFilters =
-    debouncedSearch.length > 0 || statusFilter !== 'ALL' || overdueOnly;
+  const hasActiveFilters = debouncedSearch.length > 0 || statusFilter !== 'ALL' || overdueOnly;
 
   const handleStatusChange = useCallback((nextStatus: StatusFilter) => {
     setStatusFilter(nextStatus);

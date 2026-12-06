@@ -21,8 +21,7 @@ export const cardVariants = cva('border border-border-card bg-surface text-card-
 });
 
 export interface CardProps
-  extends HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof cardVariants> {}
+  extends HTMLAttributes<HTMLDivElement>, VariantProps<typeof cardVariants> {}
 
 export function Card({ className, variant, interactive, ...props }: CardProps) {
   return <div className={cn(cardVariants({ variant, interactive }), className)} {...props} />;

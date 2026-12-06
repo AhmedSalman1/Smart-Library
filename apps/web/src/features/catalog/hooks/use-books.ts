@@ -7,10 +7,7 @@ import { listBooks, type CatalogListFilters } from '../api/catalog-api';
 
 import { catalogKeys, isDefaultCatalogFilters, normalizeCatalogFilters } from './catalog-keys';
 
-export function useBooks(
-  filters: CatalogListFilters = {},
-  initialData?: PaginatedBooksResponse,
-) {
+export function useBooks(filters: CatalogListFilters = {}, initialData?: PaginatedBooksResponse) {
   const normalized = normalizeCatalogFilters(filters);
   const canUseInitialData = initialData !== undefined && isDefaultCatalogFilters(normalized);
 

@@ -38,11 +38,7 @@ function getPathnameWithoutQuery(path: string): string {
   const queryIndex = path.indexOf('?');
   const hashIndex = path.indexOf('#');
   const endIndex =
-    queryIndex === -1
-      ? hashIndex
-      : hashIndex === -1
-        ? queryIndex
-        : Math.min(queryIndex, hashIndex);
+    queryIndex === -1 ? hashIndex : hashIndex === -1 ? queryIndex : Math.min(queryIndex, hashIndex);
   return endIndex === -1 ? path : path.slice(0, endIndex);
 }
 
@@ -78,7 +74,9 @@ export function resolvePostAuthRedirect(role: UserRole, nextPath?: string | null
 }
 
 export function buildLoginRedirectUrl(pathname: string, search?: string): string {
-  const fullPath = search ? `${pathname}${search.startsWith('?') ? search : `?${search}`}` : pathname;
+  const fullPath = search
+    ? `${pathname}${search.startsWith('?') ? search : `?${search}`}`
+    : pathname;
 
   if (!isSafeInternalPath(fullPath)) {
     return '/login';

@@ -193,9 +193,7 @@ export function MyLoansView() {
           </div>
 
           {meta && !loansQuery.isError && (
-            <p className="text-sm text-muted">
-              {t('resultsCount', { count: meta.totalItems })}
-            </p>
+            <p className="text-sm text-muted">{t('resultsCount', { count: meta.totalItems })}</p>
           )}
         </div>
 

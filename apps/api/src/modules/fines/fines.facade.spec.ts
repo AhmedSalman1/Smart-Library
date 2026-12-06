@@ -39,7 +39,10 @@ describe('FinesFacade', () => {
       tx.fine.findFirst.mockResolvedValue(null);
 
       const facade = new FinesFacade(prisma as unknown as PrismaService);
-      const result = await facade.hasUnpaidFines(memberId, tx as unknown as Prisma.TransactionClient);
+      const result = await facade.hasUnpaidFines(
+        memberId,
+        tx as unknown as Prisma.TransactionClient,
+      );
 
       expect(result).toBe(false);
       expect(tx.fine.findFirst).toHaveBeenCalledWith({

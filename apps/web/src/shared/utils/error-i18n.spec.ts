@@ -52,10 +52,7 @@ describe('i18n message dictionary parity', () => {
 
 describe('error-i18n helpers', () => {
   it('resolves error code with interpolation params', () => {
-    const message = resolveErrorMessage(
-      { code: 'LOAN_LIMIT_REACHED', params: { max: 3 } },
-      mockT,
-    );
+    const message = resolveErrorMessage({ code: 'LOAN_LIMIT_REACHED', params: { max: 3 } }, mockT);
     expect(message).toBe('You have reached the maximum of 3 concurrent active loans.');
   });
 

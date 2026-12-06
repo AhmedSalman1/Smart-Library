@@ -117,7 +117,12 @@ const CORE_SAMPLE_BOOKS: readonly SeedBook[] = [
   },
 ];
 
-type CatalogSeedEntry = readonly [title: string, author: string, category: string, totalCopies: number];
+type CatalogSeedEntry = readonly [
+  title: string,
+  author: string,
+  category: string,
+  totalCopies: number,
+];
 
 const ADDITIONAL_CATALOG_ENTRIES: readonly CatalogSeedEntry[] = [
   // Technology (22)
@@ -125,7 +130,12 @@ const ADDITIONAL_CATALOG_ENTRIES: readonly CatalogSeedEntry[] = [
   ['Refactoring', 'Martin Fowler', 'Technology', 4],
   ['Domain-Driven Design', 'Eric Evans', 'Technology', 3],
   ['Design Patterns', 'Erich Gamma et al.', 'Technology', 4],
-  ['Structure and Interpretation of Computer Programs', 'Harold Abelson & Gerald Jay Sussman', 'Technology', 2],
+  [
+    'Structure and Interpretation of Computer Programs',
+    'Harold Abelson & Gerald Jay Sussman',
+    'Technology',
+    2,
+  ],
   ['Introduction to Algorithms', 'Thomas H. Cormen et al.', 'Technology', 4],
   ['Code Complete', 'Steve McConnell', 'Technology', 3],
   ['Working Effectively with Legacy Code', 'Michael Feathers', 'Technology', 3],

@@ -11,10 +11,7 @@ export { BookDetailsDialog, type BookDetailsDialogProps } from './components/boo
 export { BookList, type BookListProps } from './components/book-list';
 export { CatalogFilters, type CatalogFiltersProps } from './components/catalog-filters';
 export { CatalogHero, type CatalogHeroProps } from './components/catalog-hero';
-export {
-  CatalogPagination,
-  type CatalogPaginationProps,
-} from './components/catalog-pagination';
+export { CatalogPagination, type CatalogPaginationProps } from './components/catalog-pagination';
 export { CatalogView, type CatalogViewProps } from './components/catalog-view';
 export {
   catalogKeys,

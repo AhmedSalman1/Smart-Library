@@ -121,7 +121,12 @@ export function createStandardSchemaValidationPipe(): StandardSchemaValidationPi
     transform: true,
     exceptionFactory: (issues) => {
       const fieldErrors = mapStandardSchemaIssuesToFieldErrors(issues);
-      return new DomainException('VALIDATION_ERROR', HttpStatus.BAD_REQUEST, undefined, fieldErrors);
+      return new DomainException(
+        'VALIDATION_ERROR',
+        HttpStatus.BAD_REQUEST,
+        undefined,
+        fieldErrors,
+      );
     },
   });
 }

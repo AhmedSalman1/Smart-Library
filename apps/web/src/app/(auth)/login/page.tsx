@@ -3,14 +3,7 @@ import { Suspense } from 'react';
 
 import { LoginForm } from '@/features/auth';
 import { RevealSection } from '@/shared/motion';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-  Skeleton,
-} from '@/shared/ui';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, Skeleton } from '@/shared/ui';
 
 function LoginFormFallback() {
   return (

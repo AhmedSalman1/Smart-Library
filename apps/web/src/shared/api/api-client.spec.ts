@@ -63,19 +63,19 @@ describe('apiFetch', () => {
     );
     vi.stubGlobal('fetch', fetchMock);
 
-    await expect(apiFetch('/api/loans', { method: 'POST', json: { bookId: 'bad' } })).rejects.toSatisfy(
-      (err: unknown) => {
-        expect(err).toBeInstanceOf(ApiError);
-        const apiError = err as ApiError;
-        expect(apiError.status).toBe(409);
-        expect(apiError.code).toBe('LOAN_LIMIT_REACHED');
-        expect(apiError.params).toEqual({ max: 3 });
-        expect(apiError.fieldErrors).toEqual({
-          bookId: [{ code: 'VALIDATION_UUID_INVALID' }],
-        });
-        return true;
-      },
-    );
+    await expect(
+      apiFetch('/api/loans', { method: 'POST', json: { bookId: 'bad' } }),
+    ).rejects.toSatisfy((err: unknown) => {
+      expect(err).toBeInstanceOf(ApiError);
+      const apiError = err as ApiError;
+      expect(apiError.status).toBe(409);
+      expect(apiError.code).toBe('LOAN_LIMIT_REACHED');
+      expect(apiError.params).toEqual({ max: 3 });
+      expect(apiError.fieldErrors).toEqual({
+        bookId: [{ code: 'VALIDATION_UUID_INVALID' }],
+      });
+      return true;
+    });
   });
 
   it('falls back to INTERNAL_SERVER_ERROR on non-JSON error responses', async () => {

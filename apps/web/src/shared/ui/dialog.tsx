@@ -14,8 +14,9 @@ export const DialogTrigger = DialogPrimitive.Trigger;
 export const DialogPortal = DialogPrimitive.Portal;
 export const DialogClose = DialogPrimitive.Close;
 
-export interface DialogOverlayProps
-  extends ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay> {
+export interface DialogOverlayProps extends ComponentPropsWithoutRef<
+  typeof DialogPrimitive.Overlay
+> {
   ref?: Ref<HTMLDivElement>;
 }
 
@@ -33,8 +34,9 @@ export function DialogOverlay({ className, ref, ...props }: DialogOverlayProps) 
   );
 }
 
-export interface DialogContentProps
-  extends ComponentPropsWithoutRef<typeof DialogPrimitive.Content> {
+export interface DialogContentProps extends ComponentPropsWithoutRef<
+  typeof DialogPrimitive.Content
+> {
   ref?: Ref<HTMLDivElement>;
   hideCloseButton?: boolean;
 }
@@ -106,8 +108,9 @@ export function DialogTitle({ className, ref, ...props }: DialogTitleProps) {
   );
 }
 
-export interface DialogDescriptionProps
-  extends ComponentPropsWithoutRef<typeof DialogPrimitive.Description> {
+export interface DialogDescriptionProps extends ComponentPropsWithoutRef<
+  typeof DialogPrimitive.Description
+> {
   ref?: Ref<HTMLParagraphElement>;
 }
 

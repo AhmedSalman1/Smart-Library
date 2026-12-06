@@ -26,22 +26,11 @@ export function LoanCard({ loan }: LoanCardProps) {
   const isReturned = loan.status === 'RETURNED';
   const isOverdueActive = !isReturned && loan.isOverdue;
 
-  const statusBadgeVariant = isReturned
-    ? 'neutral'
-    : isOverdueActive
-      ? 'destructive'
-      : 'warning';
-  const statusLabel = isReturned
-    ? t('returned')
-    : isOverdueActive
-      ? t('overdue')
-      : t('active');
+  const statusBadgeVariant = isReturned ? 'neutral' : isOverdueActive ? 'destructive' : 'warning';
+  const statusLabel = isReturned ? t('returned') : isOverdueActive ? t('overdue') : t('active');
 
   return (
-    <Card
-      variant="content"
-      className={isOverdueActive ? 'border-destructive-border' : undefined}
-    >
+    <Card variant="content" className={isOverdueActive ? 'border-destructive-border' : undefined}>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -52,9 +41,7 @@ export function LoanCard({ loan }: LoanCardProps) {
           <h3 className="mt-3 font-heading text-lg font-semibold leading-snug text-heading">
             {loan.book.title}
           </h3>
-          <p className="mt-1 text-sm text-muted">
-            {t('byAuthor', { author: loan.book.author })}
-          </p>
+          <p className="mt-1 text-sm text-muted">{t('byAuthor', { author: loan.book.author })}</p>
         </div>
 
         {loan.fine && (
@@ -102,9 +89,7 @@ export function LoanCard({ loan }: LoanCardProps) {
             <CalendarCheck2 className="mt-0.5 h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
             <div className="min-w-0">
               <dt className="text-xs text-muted">{t('returnedAtLabel')}</dt>
-              <dd className="mt-0.5 font-medium text-heading">
-                {formatDateTime(loan.returnedAt)}
-              </dd>
+              <dd className="mt-0.5 font-medium text-heading">{formatDateTime(loan.returnedAt)}</dd>
             </div>
           </div>
         )}

@@ -15,8 +15,9 @@ export const SheetTrigger = DialogPrimitive.Trigger;
 export const SheetClose = DialogPrimitive.Close;
 export const SheetPortal = DialogPrimitive.Portal;
 
-export interface SheetOverlayProps
-  extends ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay> {
+export interface SheetOverlayProps extends ComponentPropsWithoutRef<
+  typeof DialogPrimitive.Overlay
+> {
   ref?: Ref<HTMLDivElement>;
 }
 
@@ -34,8 +35,9 @@ export function SheetOverlay({ className, ref, ...props }: SheetOverlayProps) {
   );
 }
 
-export interface SheetContentProps
-  extends ComponentPropsWithoutRef<typeof DialogPrimitive.Content> {
+export interface SheetContentProps extends ComponentPropsWithoutRef<
+  typeof DialogPrimitive.Content
+> {
   ref?: Ref<HTMLDivElement>;
   hideCloseButton?: boolean;
 }
@@ -102,8 +104,9 @@ export function SheetTitle({ className, ref, ...props }: SheetTitleProps) {
   );
 }
 
-export interface SheetDescriptionProps
-  extends ComponentPropsWithoutRef<typeof DialogPrimitive.Description> {
+export interface SheetDescriptionProps extends ComponentPropsWithoutRef<
+  typeof DialogPrimitive.Description
+> {
   ref?: Ref<HTMLParagraphElement>;
 }
 

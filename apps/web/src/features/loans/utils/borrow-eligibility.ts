@@ -1,10 +1,7 @@
 import { MAX_CONCURRENT_LOANS } from '@mini-library/shared/common';
 import type { MemberLoanResponse } from '@mini-library/shared/loans';
 
-export type BorrowDisabledReason =
-  | 'OUT_OF_STOCK'
-  | 'DUPLICATE_ACTIVE_LOAN'
-  | 'LOAN_LIMIT_REACHED';
+export type BorrowDisabledReason = 'OUT_OF_STOCK' | 'DUPLICATE_ACTIVE_LOAN' | 'LOAN_LIMIT_REACHED';
 
 export interface BorrowEligibilityInput {
   bookId: string;

@@ -116,9 +116,7 @@ export function CatalogFilters({
           </Label>
           <Select
             value={category || ALL_CATEGORIES_VALUE}
-            onValueChange={(value) =>
-              onCategoryChange(value === ALL_CATEGORIES_VALUE ? '' : value)
-            }
+            onValueChange={(value) => onCategoryChange(value === ALL_CATEGORIES_VALUE ? '' : value)}
             disabled={isCategoriesLoading && categories.length === 0}
           >
             <SelectTrigger id="catalog-category" aria-label={t('categoryLabel')}>

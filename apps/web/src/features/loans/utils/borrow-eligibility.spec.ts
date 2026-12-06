@@ -103,9 +103,7 @@ describe('borrow-eligibility', () => {
     it('returns null when there are no active loans', () => {
       expect(getEarliestDueAt([])).toBeNull();
       expect(
-        getEarliestDueAt([
-          makeLoan({ status: 'RETURNED', dueAt: '2026-12-10T21:59:59.000Z' }),
-        ]),
+        getEarliestDueAt([makeLoan({ status: 'RETURNED', dueAt: '2026-12-10T21:59:59.000Z' })]),
       ).toBeNull();
     });
 
